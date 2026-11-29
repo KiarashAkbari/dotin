@@ -111,11 +111,13 @@
 - **۴.۲** · انجام‌شده — هیچ ستونی بیرون از ممیزی در مدل. شاهد: `capstone.audit.require_allowed`،
   `capstone.require_allowed` در `sql/002_time_guard.sql`، `tests/test_leak_gate.py`، `tests/test_capstone_sql_guards.py`
   (ایستا + زنده با `pg_depend` وقتی `CAPSTONE_DATABASE_URI` هست)؛ گام `load-audit` در زنجیره.
-- **۴.۳** · نامشخص — شاهدِ اجراشدنی برای هر حکم. دو شاهد از سه (زمانِ پر شدن، همبستگی با `order_status`) روی هر ۵۳
-  ستون: `scripts/audit_columns.py`، `docs/evidence/column-audit-run.txt`. سومی (معنای ستون/دیکشنری داده) نه در مخزن است، نه در
-  `files-given`، نه در دادهٔ Olist: فهرستِ فایل‌های API کگل فقط ۹ CSV است و توضیحِ ستون‌ها خالی (`docs/evidence/olist-kaggle-files-2026-11-29.json`،
-  `docs/evidence/olist-kaggle-metadata-2026-11-29.json`). `04 §۱` فقط «منبع این قطعیت» می‌خواهد؛ قاعدهٔ سه‌شاهدی از ROADMAP است. آنچه کم است
-  و راهِ افزودنش (کپیِ توضیح ستون‌ها از زبانهٔ Data کگل در `docs/evidence/olist-column-descriptions.md`): `docs/evidence/README.md`، بخش «Checklist 4.3».
+- **۴.۳** · انجام‌شده — شاهدِ اجراشدنی برای هر حکم. دو شاهد از سه (زمانِ پر شدن، همبستگی با `order_status`) روی هر ۵۳
+  ستون: `scripts/audit_columns.py`، `docs/evidence/column-audit-run.txt`. سومی (معنای ستون): `docs/evidence/olist-column-descriptions.md`،
+  توضیحِ ستون‌ها عیناً از زبانهٔ Data کگل (نمای Detail)، کپی‌شده در ۲۰۲۶-۱۱-۲۹ با مرورگرِ عامل؛ ۹ فایل، ۵۲ ستون. در `column_audit.csv`
+  ۵۲ سطر این فایل را در ستونِ source نام می‌برند؛ `geolocation.geolocation_id` (ستونِ identity که DDLِ مرحلهٔ ۲ می‌افزاید و در هیچ CSVی نیست)
+  «(a) not available» مانده و حکمش بر دو شاهدِ دیگر است. توضیح فقط معنا را می‌گوید، نه زمانِ پر شدن را؛ هیچ حکمی عوض نشد.
+  پیش از این، فهرستِ فایل‌های API کگل فقط ۹ CSV بود و توضیحِ ستون‌ها خالی (`docs/evidence/olist-kaggle-files-2026-11-29.json`،
+  `docs/evidence/olist-kaggle-metadata-2026-11-29.json`)؛ سابقه و روش: `docs/evidence/README.md`، بخش «Checklist 4.3».
 - **۴.۴** · انجام‌شده — ≥ ۳ ستونِ وسوسه‌کننده نام‌برده. شاهد: `report.md` §۴، `decisions.md` §۱۰.
 - **۴.۵** · انجام‌شده — مدل تقلبی و فاصله. شاهد: `docs/evidence/cheating-model-gap.txt` (فاصلهٔ recall@10٪: +۰٫۱۸۶۵)،
   `scripts/cheating_model_gap.py` (بیرون از زنجیره).
@@ -293,5 +295,3 @@
 5. ~~`scripts/fairness_by_state.py --machine <نام ماشین>` بعد از یک زنجیرهٔ تازه روی ThinkPad (بند ۱۳.۱۱).~~ انجام شد (ThinkPadِ دانشجو،
    ۲۰۲۶-۱۱-۲۹، `run-20261129T165500Z`): `docs/evidence/fairness-by-state.txt`؛ با جدولِ سندباکس یکسان. در همان جلسه مجموعهٔ بی‌دیتابیس
    `Ran 615`، `OK (skipped=18)` و smoke/سرتاسری روی دیتابیسِ دورریختنی `Ran 14`، `OK` بدون skip.
-6. کپیِ توضیح ستون‌ها از زبانهٔ Data کگل در `docs/evidence/olist-column-descriptions.md` و ارجاع به آن در `column_audit.csv` (بند ۴.۳؛
-   مراحل در `docs/evidence/README.md`، بخش «Checklist 4.3»).
