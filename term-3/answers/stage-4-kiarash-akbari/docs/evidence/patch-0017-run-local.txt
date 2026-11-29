@@ -2,7 +2,7 @@
 ------------------------------------------------------------------------
 1. the offline suite, plain interpreter, no database and no network
 ------------------------------------------------------------------------
-$ /home/rash/Code/PROJECTS/dotin/term-3/answers/stage-1-kiarash-akbari/.venv/bin/python3 -m
+$ ~/Code/PROJECTS/dotin/term-3/answers/stage-1-kiarash-akbari/.venv/bin/python3 -m
   ... unittest discover -s tests -t .
   | 
   | ...............................................................................................
