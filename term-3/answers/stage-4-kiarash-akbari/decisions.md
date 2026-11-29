@@ -874,7 +874,8 @@
 - **شاهد:** `scripts/analyze_ceiling_feature.py` (`parse_settings`, `setting_lines`, `--set`)؛
   `src/capstone/features.py` (پیامِ سقف)؛ `tests/test_ceiling_probe.py` (۱۲ تست؛ mutation: جاگزین‌کردنِ
   `tuned_runs = measure(...)` با کپیِ `after_runs` → `FAILED (errors=1)`)؛ `docs/evidence/README.md`؛
-  اعدادِ بالا از اجرایِ زندهٔ توست و `report.md` §۵٫۳ جایشان است.
+  اعدادِ بالا از اجرایِ زندهٔ توست؛ جایشان در گزارش `report.md` §۸ (محدودیت‌ها و ریسک‌ها) و بند ۵.۳ `docs/REQUIREMENTS_CHECKLIST.md`
+  است (`report.md` بخشِ ۵٫۳ ندارد؛ ارجاعِ قبلی به آن اشتباه بود).
 
 ## ۲۷. «refuse» بدونِ مقصد، دعوت به `--force` است: حالا حالتِ اندازه‌گیری، نامِ فایل را انتخاب می‌کند
 
@@ -1128,9 +1129,9 @@ grep -c -- "--control" scripts/analyze_ceiling_feature.py            # 0039: ۰ 
 
 **شاهد:** `scripts/analyze_ceiling_feature.py` (`interval_ms`, `trend_ms`, `straddles_ceiling`,
 `gap_pair`, `noise_line`, `attribution` با `gap_ms`/`spread_ms`، واژۀ `noise`)؛
-`tests/test_ceiling_probe.py` (۴۷ تست؛ بیست‌وپنج mutationِ این دور — **عددِ یک دورِ قبل‌تر (درختِ `0041`)؛ harnessِ آن موتانت‌ها در مخزن نیست و در `0048` دوباره شمرده نشد، پس آن را عددِ امروز نخوان** — هر بیست‌وپنج قرمز -- baseline‌ی
+`tests/test_ceiling_probe.py` (۴۷ تست؛ mutationهای این دور — **بازشماری ۲۰۲۶-۱۱-۲۹: فهرستِ زیر شانزده mutation نام می‌برد (هجده، اگر «از `credited` و از `ordering`» و «مخرجِ هر دو شمارش» هر کدام دوتا شمرده شوند)، نه بیست‌وپنج. «۲۵» فقط در پیامِ commitِ `1af3a63` آمده؛ harnessِ آن موتانت‌ها در مخزن نیست و در `0048` دوباره اجرا نشد، پس عددی که از این درخت ثابت می‌شود همین فهرست است** — همه قرمز -- baseline‌ی
   سبز هم اول خودش چاپ شد، چون یک دورِ اولِ همین harness تست‌ها را روی درختِ `0040` کپی کرده بود و
-  baseline خودش می‌سوخت، پس هر بیست‌وپنج «کشته» شدند به دلیلِ اشتباه؛ حذفِ کرانِ پایینِ
+  baseline خودش می‌سوخت، پس همه «کشته» شدند به دلیلِ اشتباه؛ حذفِ کرانِ پایینِ
 `straddle`، حذفِ کرانِ بالا، `<=` بجای `<` در بازۀ نویز، سنجیدنِ بازۀ نویز با حالتِ باریک، پایین‌آوردنِ
 `noise` از `credited` و از `ordering`، برگشتنِ drift به دو سرِ رشته، جابه‌جاکردنِ نیمه‌ها، `max−min` به‌جای
 `max−first`، حذفِ `spread_ms` از `verdict`، وارونه‌کردنِ علامتِ `ceiling_margin_ms`، گرفتنِ شکاف از جهتِ
