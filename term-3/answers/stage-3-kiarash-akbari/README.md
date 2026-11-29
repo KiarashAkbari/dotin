@@ -59,6 +59,12 @@ cp data/curated/credit_evidence.json data/curated/credit_run_manifest.json docs/
 دیتابیس) در `docs/evidence/real/run.txt` است. عددهای مدل فقط در `report.md` و evidence آمده‌اند
 تا یک منبع داشته باشند.
 
+اجرای دوباره روی ThinkPadِ دانشجو (2026-11-29، `rash-ThinkPad-L14-Gen-1`، PostgreSQL 16.15، Python 3.12.3):
+`credit.load --reset` با 150000 ردیف بارگذاری‌شده و 0 ردشده؛ `scripts/run_notebook.py` با `code_cells=23 errors=0 elapsed=61.3s`
+و `--check` بدون مشکل (نوت‌بوکِ commitشده همین اجراست، کامیت `0338b86`)؛ آزمون‌ها با دیتابیس `Ran 319 tests`، `OK`.
+نوت‌بوک همان آستانهٔ 0.075 و همان هزینهٔ holdout (363.633 به ازای هر ۱۰۰۰) را داد. `cs-test.csv` روی آن ماشین نبود، پس سلولِ
+پیش‌بینی چیزی امتیاز نداد. `docs/evidence/real/` همچنان بایگانیِ اجرای سندباکس 2026-11-25 است (Run All در 376.7 ثانیه).
+
 ## قواعدی که آزمون‌ها نگه می‌دارند
 
 - نوت‌بوک CSV نمی‌خواند، یک seed در سلول اول دارد، و متن سلول‌هایش دقیقاً خروجی ژنراتور است.

@@ -264,12 +264,13 @@
   `docs/evidence/cost-per-1000.txt` (از `docs/evidence/model-run.json`)، `decisions.md` §۴۴، `report.md` §۳؛ تست: `tests/test_cost_per_thousand.py`.
 - **۱۳.۱۰** · انجام‌شده — ارزیابی چندتکه با پراکندگی. شاهد: پراکندگی ماهانه و بازهٔ bootstrap
   (`model_vs_rule_recall_delta_ci95`) در `docs/evidence/model-run.json`.
-- **۱۳.۱۱** · انجام‌شده (سندباکس) — Model Card و انصاف بین زیرگروه‌ها (`03 §۸`). شاهد: `docs/model_card.md` (کاربرد، داده، معیارها،
+- **۱۳.۱۱** · انجام‌شده (ماشین دانشجو + سندباکس) — Model Card و انصاف بین زیرگروه‌ها (`03 §۸`). شاهد: `docs/model_card.md` (کاربرد، داده، معیارها،
   محدودیت‌ها، جمعیتِ نامناسب، «کجا می‌شکند»، پاراگراف انصاف)؛ تفکیکِ `customer_state` با `scripts/fairness_by_state.py`
-  روی امتیازهای ذخیره‌شدهٔ دورهٔ ارزیابی، یک سهمیهٔ سراسری: `docs/evidence/fairness-by-state.txt` (`.json`)، زنجیرهٔ تازهٔ سندباکس
-  (`docs/evidence/chain-run-log.sandbox-2026-11-29.txt`، ۱۱۹ ثانیه، exit 0) که ۴۵۴ از ۱٬۸۸۷ و recall 0.22287677957781052 را بازتولید کرد؛
-  ۱۱ ایالت تفسیرپذیر (≥ ۳۰ منفی)، ۱۶ ایالت «تفسیرناپذیر»؛ SP recall ۰٫۱۵۱ در برابر RJ ۰٫۳۷۸. تست: `tests/test_fairness_by_state.py`.
-  روی ماشین دانشجو اجرا نشده.
+  روی امتیازهای ذخیره‌شدهٔ دورهٔ ارزیابی، یک سهمیهٔ سراسری: `docs/evidence/fairness-by-state.txt` (`.json`)، اجراشده روی ThinkPadِ دانشجو
+  (۲۰۲۶-۱۱-۲۹، PostgreSQL 16.15، `run-20261129T165500Z` از زنجیرهٔ `docs/evidence/chain-run-log.rash-ThinkPad-L14-Gen-1-2026-11-29-integrated.txt`)
+  که ۴۵۴ از ۱٬۸۸۷ و recall 0.22287677957781052 (بازهٔ ۹۵٪ [0.2053, 0.2415]) را بازتولید کرد؛ ۱۱ ایالت تفسیرپذیر (≥ ۳۰ منفی)، ۱۶ ایالت
+  «تفسیرناپذیر»؛ SP recall ۰٫۱۵۱ [0.130, 0.176] در برابر RJ ۰٫۳۷۸ [0.322, 0.437]. زنجیرهٔ تازهٔ سندباکس (`run-20261129T175350Z`،
+  `docs/evidence/chain-run-log.sandbox-2026-11-29.txt`) همین جدول را رقم به رقم داده بود. تست: `tests/test_fairness_by_state.py`.
 - **۱۳.۱۲** · انجام‌شده — همان کد اعتبارسنجی در مسیر پیش‌بینی. شاهد: `src/capstone/predict.py` (loader مرحلهٔ ۱ و همان Viewها).
 
 ## ۱۴. آنچه فقط دانشجو تعیین می‌کند
@@ -287,8 +288,10 @@
    بعد با ۳۰ تکرار روی شاخهٔ ترکیبی دوباره سنجیده شد (۲۰۲۶-۱۱-۲۹، `docs/evidence/ceiling-feature-analysis.thinkpad-2026-11-29-ac.txt` و `…-int.txt`)؛
    نتیجه در بند ۵.۳. حاشیه کم است؛ برای حاشیهٔ پایدار کوئری باید سبک‌تر شود.
 4. ساختن دوبارهٔ هر دو نوتبوک و اجرای تست‌ها: نوتبوک‌ها و تست‌ها با دیتابیس انجام شد (`Ran 595 tests`، `OK (skipped=16)`،
-   `docs/evidence/chain-run-log.rash-ThinkPad-L14-Gen-1-2026-11-28.txt`؛ نوتبوک‌ها در commitِ `0943702`). بی‌دیتابیس و smoke/سرتاسری روی دیتابیسِ دورریختنی در آن جلسه ثبت نشده.
-5. `scripts/fairness_by_state.py --machine <نام ماشین>` بعد از یک زنجیرهٔ تازه روی ThinkPad (بند ۱۳.۱۱)؛ تا آن زمان جدولِ انصاف فقط شاهدِ
-   سندباکس است (`docs/evidence/fairness-by-state.txt`). عددِ ماشینِ دانشجو «باید روی ماشین دانشجو اندازه گرفته شود».
+   `docs/evidence/chain-run-log.rash-ThinkPad-L14-Gen-1-2026-11-28.txt`؛ نوتبوک‌ها در commitِ `0943702`). بی‌دیتابیس و smoke/سرتاسری روی دیتابیسِ دورریختنی در آن جلسه ثبت نشد؛
+   روی ThinkPad در ۲۰۲۶-۱۱-۲۹ انجام شد (بند ۵ پایین).
+5. ~~`scripts/fairness_by_state.py --machine <نام ماشین>` بعد از یک زنجیرهٔ تازه روی ThinkPad (بند ۱۳.۱۱).~~ انجام شد (ThinkPadِ دانشجو،
+   ۲۰۲۶-۱۱-۲۹، `run-20261129T165500Z`): `docs/evidence/fairness-by-state.txt`؛ با جدولِ سندباکس یکسان. در همان جلسه مجموعهٔ بی‌دیتابیس
+   `Ran 615`، `OK (skipped=18)` و smoke/سرتاسری روی دیتابیسِ دورریختنی `Ran 14`، `OK` بدون skip.
 6. کپیِ توضیح ستون‌ها از زبانهٔ Data کگل در `docs/evidence/olist-column-descriptions.md` و ارجاع به آن در `column_audit.csv` (بند ۴.۳؛
    مراحل در `docs/evidence/README.md`، بخش «Checklist 4.3»).
