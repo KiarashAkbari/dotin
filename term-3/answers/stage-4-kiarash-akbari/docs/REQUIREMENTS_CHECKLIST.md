@@ -288,3 +288,7 @@
    نتیجه در بند ۵.۳. حاشیه کم است؛ برای حاشیهٔ پایدار کوئری باید سبک‌تر شود.
 4. ساختن دوبارهٔ هر دو نوتبوک و اجرای تست‌ها: نوتبوک‌ها و تست‌ها با دیتابیس انجام شد (`Ran 595 tests`، `OK (skipped=16)`،
    `docs/evidence/chain-run-log.rash-ThinkPad-L14-Gen-1-2026-11-28.txt`؛ نوتبوک‌ها در commitِ `0943702`). بی‌دیتابیس و smoke/سرتاسری روی دیتابیسِ دورریختنی در آن جلسه ثبت نشده.
+5. `scripts/fairness_by_state.py --machine <نام ماشین>` بعد از یک زنجیرهٔ تازه روی ThinkPad (بند ۱۳.۱۱)؛ تا آن زمان جدولِ انصاف فقط شاهدِ
+   سندباکس است (`docs/evidence/fairness-by-state.txt`). عددِ ماشینِ دانشجو «باید روی ماشین دانشجو اندازه گرفته شود».
+6. کپیِ توضیح ستون‌ها از زبانهٔ Data کگل در `docs/evidence/olist-column-descriptions.md` و ارجاع به آن در `column_audit.csv` (بند ۴.۳؛
+   مراحل در `docs/evidence/README.md`، بخش «Checklist 4.3»).
