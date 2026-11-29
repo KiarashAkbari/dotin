@@ -1,0 +1,26 @@
+cost per 1,000 orders -- scripts/cost_per_thousand.py
+source: docs/evidence/model-run.json  run_id: run-20261125T100959Z  model: hgb.d3
+04 fixes a capacity, not prices: cost per 1,000 = contacts x C_contact + missed x C_miss,
+with C_contact and C_miss left as symbols (no price is given by 04, 03's 12:1 is a credit matrix).
+
+per 1,000 labelled evaluation orders:
+  who    share  contacts  caught  wasted  missed calls/catch  random caught
+  model   0.05      50.0    16.1    34.0    91.9        3.12            5.4
+  model   0.10     100.0    24.1    76.0    83.9        4.16           10.8
+  model   0.20     200.0    36.2   163.9    71.8        5.53           21.6
+  rule    0.05      50.0    12.2    37.8    95.7        4.09            5.4
+  rule    0.10     100.0    23.2    76.8    84.8        4.31           10.8
+  rule    0.20     200.0    31.6   168.4    76.3        6.32           21.6
+  at 10 %: cost(model) = 100.0 C_contact + 83.9 C_miss; cost(rule) = 100.0 C_contact + 84.8 C_miss; the model saves 0.8 C_miss per 1,000 orders
+  bootstrap 95 % interval of that saving: [-0.5, 2.3] C_miss per 1,000 (recall delta [-0.0050, 0.0211] x 108.0 negatives per 1,000); it contains 0, so the saving is not established
+
+per 1,000 all approved evaluation orders:
+  who    share  contacts  caught  wasted  missed calls/catch  random caught
+  model   0.05      50.1    15.9    34.2    91.6        3.15            5.4
+  model   0.10     100.0    23.9    76.2    83.5        4.19           10.7
+  model   0.20     200.0    36.0   164.1    71.5        5.56           21.5
+  rule    0.05      50.1    12.1    38.0    95.4        4.14            5.4
+  rule    0.10     100.0    23.1    76.9    84.3        4.33           10.7
+  rule    0.20     200.0    31.4   168.6    76.0        6.36           21.5
+  at 10 %: cost(model) = 100.0 C_contact + 83.5 C_miss; cost(rule) = 100.0 C_contact + 84.3 C_miss; the model saves 0.8 C_miss per 1,000 orders
+  bootstrap 95 % interval of that saving: [-0.5, 2.3] C_miss per 1,000 (recall delta [-0.0050, 0.0211] x 107.4 negatives per 1,000); it contains 0, so the saving is not established

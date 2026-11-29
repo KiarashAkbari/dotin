@@ -1,0 +1,156 @@
+{
+  "chosen_model": "hgb.d3",
+  "run_id": "run-20261125T100959Z",
+  "model_vs_rule_recall_delta_ci95": {
+    "rounds": 200,
+    "low": -0.005002853473077497,
+    "high": 0.021134712347522778,
+    "mean": 0.007892276780881146
+  },
+  "denominators": {
+    "labelled evaluation orders": {
+      "model": {
+        "orders": 18864,
+        "rows": [
+          {
+            "share": 0.05,
+            "contacts": 50.042408821034776,
+            "caught": 16.06234096692112,
+            "wasted_contacts": 33.980067854113656,
+            "missed": 91.92111959287533,
+            "negatives": 107.98346055979644,
+            "contacts_per_catch": 3.1155115511551155,
+            "random_expected_caught": 5.399173027989822
+          },
+          {
+            "share": 0.1,
+            "contacts": 100.03180661577609,
+            "caught": 24.067005937234946,
+            "wasted_contacts": 75.96480067854114,
+            "missed": 83.9164546225615,
+            "negatives": 107.98346055979644,
+            "contacts_per_catch": 4.156387665198238,
+            "random_expected_caught": 10.798346055979644
+          },
+          {
+            "share": 0.2,
+            "contacts": 200.0106022052587,
+            "caught": 36.15351993214589,
+            "wasted_contacts": 163.8570822731128,
+            "missed": 71.82994062765056,
+            "negatives": 107.98346055979644,
+            "contacts_per_catch": 5.532258064516129,
+            "random_expected_caught": 21.59669211195929
+          }
+        ]
+      },
+      "rule": {
+        "orders": 18864,
+        "rows": [
+          {
+            "share": 0.05,
+            "contacts": 50.042408821034776,
+            "caught": 12.245547073791348,
+            "wasted_contacts": 37.796861747243426,
+            "missed": 95.7379134860051,
+            "negatives": 107.98346055979644,
+            "contacts_per_catch": 4.086580086580087,
+            "random_expected_caught": 5.399173027989822
+          },
+          {
+            "share": 0.1,
+            "contacts": 100.03180661577609,
+            "caught": 23.21882951653944,
+            "wasted_contacts": 76.81297709923665,
+            "missed": 84.764631043257,
+            "negatives": 107.98346055979644,
+            "contacts_per_catch": 4.308219178082192,
+            "random_expected_caught": 10.798346055979644
+          },
+          {
+            "share": 0.2,
+            "contacts": 200.0106022052587,
+            "caught": 31.64758269720102,
+            "wasted_contacts": 168.36301950805768,
+            "missed": 76.33587786259542,
+            "negatives": 107.98346055979644,
+            "contacts_per_catch": 6.319932998324958,
+            "random_expected_caught": 21.59669211195929
+          }
+        ]
+      }
+    },
+    "all approved evaluation orders": {
+      "model": {
+        "orders": 18961,
+        "rows": [
+          {
+            "share": 0.05,
+            "contacts": 50.05010284267708,
+            "caught": 15.874690153472919,
+            "wasted_contacts": 34.17541268920416,
+            "missed": 91.55635251305311,
+            "negatives": 107.43104266652603,
+            "contacts_per_catch": 3.1528239202657806,
+            "random_expected_caught": 5.371552133326301
+          },
+          {
+            "share": 0.1,
+            "contacts": 100.04746585095724,
+            "caught": 23.891144981804757,
+            "wasted_contacts": 76.15632086915248,
+            "missed": 83.53989768472127,
+            "negatives": 107.43104266652603,
+            "contacts_per_catch": 4.187637969094923,
+            "random_expected_caught": 10.743104266652603
+          },
+          {
+            "share": 0.2,
+            "contacts": 200.04219186751754,
+            "caught": 35.968567058699435,
+            "wasted_contacts": 164.0736248088181,
+            "missed": 71.46247560782659,
+            "negatives": 107.43104266652603,
+            "contacts_per_catch": 5.56158357771261,
+            "random_expected_caught": 21.486208533305206
+          }
+        ]
+      },
+      "rule": {
+        "orders": 18961,
+        "rows": [
+          {
+            "share": 0.05,
+            "contacts": 50.05010284267708,
+            "caught": 12.07742207689468,
+            "wasted_contacts": 37.9726807657824,
+            "missed": 95.35362058963135,
+            "negatives": 107.43104266652603,
+            "contacts_per_catch": 4.14410480349345,
+            "random_expected_caught": 5.371552133326301
+          },
+          {
+            "share": 0.1,
+            "contacts": 100.04746585095724,
+            "caught": 23.10004746585096,
+            "wasted_contacts": 76.94741838510627,
+            "missed": 84.33099520067508,
+            "negatives": 107.43104266652603,
+            "contacts_per_catch": 4.331050228310502,
+            "random_expected_caught": 10.743104266652603
+          },
+          {
+            "share": 0.2,
+            "contacts": 200.04219186751754,
+            "caught": 31.432941300564316,
+            "wasted_contacts": 168.60925056695322,
+            "missed": 75.99810136596172,
+            "negatives": 107.43104266652603,
+            "contacts_per_catch": 6.364093959731544,
+            "random_expected_caught": 21.486208533305206
+          }
+        ]
+      }
+    }
+  }
+}

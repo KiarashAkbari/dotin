@@ -243,8 +243,10 @@
 - **۱۳.۷** · نامشخص — Procedure پارامتردار و idempotent. این مرحله Procedure ندارد؛ کارِ معادل با Function
   (`capstone.refresh_external_municipio`، `capstone.upsert_external_municipio` در `sql/005_external_signal.sql`) انجام می‌شود.
 - **۱۳.۸** · انجام‌شده — مرز نشت‌ناپذیر آموزش/ارزیابی. شاهد: `capstone.system.time_split`، `tests/test_capstone_system.py`.
-- **۱۳.۹** · نامشخص — معیار هزینه‌محور (`03 §۶`). این مرحله تصمیم را با سهمیهٔ ظرفیت می‌گیرد (`04 §۳`)، نه ماتریس هزینه؛
-  عدد «هزینه به ازای ۱۰۰۰» در این مرحله گزارش نشده.
+- **۱۳.۹** · انجام‌شده (با فرضِ صریح) — معیار هزینه‌محور (`03 §۶`). `04` قیمتی نمی‌دهد و تصمیم را با سهمیه می‌گیرد؛ پس هزینه
+  به ازای ۱۰۰۰ سفارش با دو قیمتِ نمادین گزارش شد: تماس × `C_contact` + ازدست‌رفته × `C_miss`. در ۱۰٪: ۱۰۰ تماس، ۲۴٫۱ شکار، ۸۳٫۹
+  ازدست‌رفته؛ قاعده ۲۳٫۲ / ۸۴٫۸؛ صرفه‌جوییِ مدل ۰٫۸ `C_miss` با بازهٔ [-0.5, 2.3] (ثابت نشده). شاهد: `scripts/cost_per_thousand.py`،
+  `docs/evidence/cost-per-1000.txt` (از `docs/evidence/model-run.json`)، `decisions.md` §۴۴، `report.md` §۳؛ تست: `tests/test_cost_per_thousand.py`.
 - **۱۳.۱۰** · انجام‌شده — ارزیابی چندتکه با پراکندگی. شاهد: پراکندگی ماهانه و بازهٔ bootstrap
   (`model_vs_rule_recall_delta_ci95`) در `docs/evidence/model-run.json`.
 - **۱۳.۱۱** · انجام‌شده (سندباکس) — Model Card و انصاف بین زیرگروه‌ها (`03 §۸`). شاهد: `docs/model_card.md` (کاربرد، داده، معیارها،
