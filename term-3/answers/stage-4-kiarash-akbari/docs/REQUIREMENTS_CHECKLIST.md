@@ -112,7 +112,10 @@
   `capstone.require_allowed` در `sql/002_time_guard.sql`، `tests/test_leak_gate.py`، `tests/test_capstone_sql_guards.py`
   (ایستا + زنده با `pg_depend` وقتی `CAPSTONE_DATABASE_URI` هست)؛ گام `load-audit` در زنجیره.
 - **۴.۳** · نامشخص — شاهدِ اجراشدنی برای هر حکم. دو شاهد از سه (زمانِ پر شدن، همبستگی با `order_status`) روی هر ۵۳
-  ستون: `scripts/audit_columns.py`، `docs/evidence/column-audit-run.txt`. سومی (دیکشنری داده) در مخزن نیست.
+  ستون: `scripts/audit_columns.py`، `docs/evidence/column-audit-run.txt`. سومی (معنای ستون/دیکشنری داده) نه در مخزن است، نه در
+  `files-given`، نه در دادهٔ Olist: فهرستِ فایل‌های API کگل فقط ۹ CSV است و توضیحِ ستون‌ها خالی (`docs/evidence/olist-kaggle-files-2026-11-29.json`،
+  `docs/evidence/olist-kaggle-metadata-2026-11-29.json`). `04 §۱` فقط «منبع این قطعیت» می‌خواهد؛ قاعدهٔ سه‌شاهدی از ROADMAP است. آنچه کم است
+  و راهِ افزودنش (کپیِ توضیح ستون‌ها از زبانهٔ Data کگل در `docs/evidence/olist-column-descriptions.md`): `docs/evidence/README.md`، بخش «Checklist 4.3».
 - **۴.۴** · انجام‌شده — ≥ ۳ ستونِ وسوسه‌کننده نام‌برده. شاهد: `report.md` §۴، `decisions.md` §۱۰.
 - **۴.۵** · انجام‌شده — مدل تقلبی و فاصله. شاهد: `docs/evidence/cheating-model-gap.txt` (فاصلهٔ recall@10٪: +۰٫۱۸۶۵)،
   `scripts/cheating_model_gap.py` (بیرون از زنجیره).
