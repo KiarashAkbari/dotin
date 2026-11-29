@@ -153,8 +153,18 @@ def measure(connection: sa.Connection, source: str, *, repeats: int = 15,
 
 
 def environment(connection: sa.Connection) -> dict:
+    # The database's default collation is recorded because comparisons of text
+    # keys under a locale collation (libc en_US.UTF-8, ICU) cost more than the
+    # byte comparisons of "C"; 001 pins the id columns to "C" for that reason.
+    collation = connection.execute(sa.text(
+        "SELECT to_jsonb(d) ->> 'datlocprovider' AS provider, "
+        "d.datcollate AS collate, d.datctype AS ctype, "
+        "COALESCE(to_jsonb(d) ->> 'daticulocale', to_jsonb(d) ->> 'datlocale') "
+        "AS icu_locale FROM pg_database AS d "
+        "WHERE d.datname = current_database()")).mappings().one()
     return {
         "postgresql_version": connection.scalar(sa.text("SELECT version()")),
+        "database_collation": dict(collation),
         "settings": {
             row.name: row.setting for row in connection.execute(sa.text(
                 "SELECT name, setting FROM pg_settings WHERE name = ANY(:names) "
