@@ -1,0 +1,40 @@
+fairness by customer_state -- scripts/fairness_by_state.py
+run_id: run-20261129T175350Z  model: hgb.d3  boundary: 2018-05-31
+server: PostgreSQL 16.4  machine: agent sandbox (aarch64, 2 vCPU), fresh chain 2026-11-29, 119 s, exit 0
+rows: capstone.order_score (window eval) x capstone.v_order_label x olist.customers
+
+share: 0.1  (one global quota over the labelled evaluation orders)
+min negatives to interpret a state: 30
+
+overall: labelled=18864 negatives=2037 flagged=1887 caught=454 flag_rate=0.1000 recall=0.2229 ci95=[0.2053, 0.2415]
+
+state  labelled   neg neg_rate flagged flag_rate caught  recall  ci95             verdict
+SP         8743   951    0.109     476     0.054    144   0.151  [0.130, 0.176]   ok
+RJ         2161   270    0.125     503     0.233    102   0.378  [0.322, 0.437]   ok
+MG         2075   205    0.099     150     0.072     42   0.205  [0.155, 0.265]   ok
+PR          958    92    0.096      76     0.079     19   0.207  [0.136, 0.300]   ok
+RS          916    85    0.093      75     0.082     23   0.271  [0.188, 0.373]   ok
+BA          612    71    0.116     116     0.190     24   0.338  [0.239, 0.454]   ok
+SC          605    57    0.094      55     0.091     13   0.228  [0.138, 0.352]   ok
+DF          461    49    0.106      35     0.076      8   0.163  [0.085, 0.290]   ok
+ES          352    39    0.111      24     0.068     11   0.282  [0.165, 0.438]   ok
+GO          340    38    0.112      31     0.091      7   0.184  [0.092, 0.334]   ok
+PE          317    32    0.101      42     0.132      7   0.219  [0.110, 0.388]   ok
+CE          216    21    0.097      50     0.231      5   0.238  [0.106, 0.451]   not interpretable (too few negatives)
+PA          154    12    0.078      60     0.390      5   0.417  [0.193, 0.680]   not interpretable (too few negatives)
+MT          145    13    0.090      26     0.179      8   0.615  [0.355, 0.823]   not interpretable (too few negatives)
+MS          132    15    0.114      17     0.129      5   0.333  [0.152, 0.583]   not interpretable (too few negatives)
+MA          113    21    0.186      28     0.248      8   0.381  [0.208, 0.591]   not interpretable (too few negatives)
+PB          109    15    0.138      21     0.193      6   0.400  [0.198, 0.643]   not interpretable (too few negatives)
+RN           83     6    0.072      15     0.181      2   0.333  [0.097, 0.700]   not interpretable (too few negatives)
+PI           82    15    0.183      12     0.146      5   0.333  [0.152, 0.583]   not interpretable (too few negatives)
+SE           79    10    0.127      18     0.228      3   0.300  [0.108, 0.603]   not interpretable (too few negatives)
+AL           63     7    0.111      27     0.429      2   0.286  [0.082, 0.641]   not interpretable (too few negatives)
+TO           53     2    0.038      10     0.189      0   0.000  [0.000, 0.658]   not interpretable (too few negatives)
+RO           36     4    0.111       7     0.194      1   0.250  [0.046, 0.699]   not interpretable (too few negatives)
+AM           29     6    0.207       5     0.172      3   0.500  [0.188, 0.812]   not interpretable (too few negatives)
+AC           10     0    0.000       2     0.200      0     n/a  n/a              not interpretable (too few negatives)
+AP           10     0    0.000       0     0.000      0     n/a  n/a              not interpretable (too few negatives)
+RR           10     1    0.100       6     0.600      1   1.000  [0.207, 1.000]   not interpretable (too few negatives)
+
+interpretable states: 11 of 27; they hold 1889 of 2037 negatives

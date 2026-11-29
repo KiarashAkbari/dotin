@@ -1,0 +1,423 @@
+{
+  "run_id": "run-20261129T175350Z",
+  "model": "hgb.d3",
+  "boundary": "2018-05-31",
+  "server_version": "16.4",
+  "share": 0.1,
+  "min_negatives": 30,
+  "overall": {
+    "labelled": 18864,
+    "negatives": 2037,
+    "negative_rate": 0.10798346055979643,
+    "flagged": 1887,
+    "flag_rate": 0.10003180661577608,
+    "caught": 454,
+    "recall": 0.22287677957781052,
+    "recall_ci95": [
+      0.20533490364915347,
+      0.24146190894970676
+    ],
+    "interpretable": true
+  },
+  "states": [
+    {
+      "state": "SP",
+      "labelled": 8743,
+      "negatives": 951,
+      "negative_rate": 0.10877273247169164,
+      "flagged": 476,
+      "flag_rate": 0.0544435548438751,
+      "caught": 144,
+      "recall": 0.15141955835962145,
+      "recall_ci95": [
+        0.1300424280938287,
+        0.17560146296756463
+      ],
+      "interpretable": true
+    },
+    {
+      "state": "RJ",
+      "labelled": 2161,
+      "negatives": 270,
+      "negative_rate": 0.12494215640906987,
+      "flagged": 503,
+      "flag_rate": 0.23276260990282277,
+      "caught": 102,
+      "recall": 0.37777777777777777,
+      "recall_ci95": [
+        0.3220432526929546,
+        0.43694137920233683
+      ],
+      "interpretable": true
+    },
+    {
+      "state": "MG",
+      "labelled": 2075,
+      "negatives": 205,
+      "negative_rate": 0.09879518072289156,
+      "flagged": 150,
+      "flag_rate": 0.07228915662650602,
+      "caught": 42,
+      "recall": 0.2048780487804878,
+      "recall_ci95": [
+        0.15529811076434763,
+        0.26531501517685985
+      ],
+      "interpretable": true
+    },
+    {
+      "state": "PR",
+      "labelled": 958,
+      "negatives": 92,
+      "negative_rate": 0.09603340292275574,
+      "flagged": 76,
+      "flag_rate": 0.07933194154488518,
+      "caught": 19,
+      "recall": 0.20652173913043478,
+      "recall_ci95": [
+        0.13639137196639645,
+        0.30017813913603364
+      ],
+      "interpretable": true
+    },
+    {
+      "state": "RS",
+      "labelled": 916,
+      "negatives": 85,
+      "negative_rate": 0.0927947598253275,
+      "flagged": 75,
+      "flag_rate": 0.08187772925764192,
+      "caught": 23,
+      "recall": 0.27058823529411763,
+      "recall_ci95": [
+        0.18759616662487055,
+        0.37341959653687073
+      ],
+      "interpretable": true
+    },
+    {
+      "state": "BA",
+      "labelled": 612,
+      "negatives": 71,
+      "negative_rate": 0.11601307189542484,
+      "flagged": 116,
+      "flag_rate": 0.1895424836601307,
+      "caught": 24,
+      "recall": 0.3380281690140845,
+      "recall_ci95": [
+        0.23884988425189946,
+        0.4538338185724453
+      ],
+      "interpretable": true
+    },
+    {
+      "state": "SC",
+      "labelled": 605,
+      "negatives": 57,
+      "negative_rate": 0.09421487603305785,
+      "flagged": 55,
+      "flag_rate": 0.09090909090909091,
+      "caught": 13,
+      "recall": 0.22807017543859648,
+      "recall_ci95": [
+        0.13841890498962192,
+        0.3520601104567349
+      ],
+      "interpretable": true
+    },
+    {
+      "state": "DF",
+      "labelled": 461,
+      "negatives": 49,
+      "negative_rate": 0.10629067245119306,
+      "flagged": 35,
+      "flag_rate": 0.07592190889370933,
+      "caught": 8,
+      "recall": 0.16326530612244897,
+      "recall_ci95": [
+        0.08512698370728837,
+        0.2903633843391683
+      ],
+      "interpretable": true
+    },
+    {
+      "state": "ES",
+      "labelled": 352,
+      "negatives": 39,
+      "negative_rate": 0.11079545454545454,
+      "flagged": 24,
+      "flag_rate": 0.06818181818181818,
+      "caught": 11,
+      "recall": 0.28205128205128205,
+      "recall_ci95": [
+        0.16543492088847678,
+        0.43775319483020825
+      ],
+      "interpretable": true
+    },
+    {
+      "state": "GO",
+      "labelled": 340,
+      "negatives": 38,
+      "negative_rate": 0.11176470588235295,
+      "flagged": 31,
+      "flag_rate": 0.09117647058823529,
+      "caught": 7,
+      "recall": 0.18421052631578946,
+      "recall_ci95": [
+        0.09221765185221271,
+        0.334188580711314
+      ],
+      "interpretable": true
+    },
+    {
+      "state": "PE",
+      "labelled": 317,
+      "negatives": 32,
+      "negative_rate": 0.10094637223974763,
+      "flagged": 42,
+      "flag_rate": 0.13249211356466878,
+      "caught": 7,
+      "recall": 0.21875,
+      "recall_ci95": [
+        0.11023836252604186,
+        0.3875499364924353
+      ],
+      "interpretable": true
+    },
+    {
+      "state": "CE",
+      "labelled": 216,
+      "negatives": 21,
+      "negative_rate": 0.09722222222222222,
+      "flagged": 50,
+      "flag_rate": 0.23148148148148148,
+      "caught": 5,
+      "recall": 0.23809523809523808,
+      "recall_ci95": [
+        0.10628013022636468,
+        0.4509117368295075
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "PA",
+      "labelled": 154,
+      "negatives": 12,
+      "negative_rate": 0.07792207792207792,
+      "flagged": 60,
+      "flag_rate": 0.38961038961038963,
+      "caught": 5,
+      "recall": 0.4166666666666667,
+      "recall_ci95": [
+        0.19326031365875665,
+        0.6804886874504503
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "MT",
+      "labelled": 145,
+      "negatives": 13,
+      "negative_rate": 0.0896551724137931,
+      "flagged": 26,
+      "flag_rate": 0.1793103448275862,
+      "caught": 8,
+      "recall": 0.6153846153846154,
+      "recall_ci95": [
+        0.355228915126657,
+        0.8229029220223743
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "MS",
+      "labelled": 132,
+      "negatives": 15,
+      "negative_rate": 0.11363636363636363,
+      "flagged": 17,
+      "flag_rate": 0.12878787878787878,
+      "caught": 5,
+      "recall": 0.3333333333333333,
+      "recall_ci95": [
+        0.1517632443971473,
+        0.5828645226148023
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "MA",
+      "labelled": 113,
+      "negatives": 21,
+      "negative_rate": 0.18584070796460178,
+      "flagged": 28,
+      "flag_rate": 0.24778761061946902,
+      "caught": 8,
+      "recall": 0.38095238095238093,
+      "recall_ci95": [
+        0.20751011368564493,
+        0.5912134622488425
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "PB",
+      "labelled": 109,
+      "negatives": 15,
+      "negative_rate": 0.13761467889908258,
+      "flagged": 21,
+      "flag_rate": 0.1926605504587156,
+      "caught": 6,
+      "recall": 0.4,
+      "recall_ci95": [
+        0.1982449614134158,
+        0.6425316987937539
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "RN",
+      "labelled": 83,
+      "negatives": 6,
+      "negative_rate": 0.07228915662650602,
+      "flagged": 15,
+      "flag_rate": 0.18072289156626506,
+      "caught": 2,
+      "recall": 0.3333333333333333,
+      "recall_ci95": [
+        0.09677141110578041,
+        0.700006684861608
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "PI",
+      "labelled": 82,
+      "negatives": 15,
+      "negative_rate": 0.18292682926829268,
+      "flagged": 12,
+      "flag_rate": 0.14634146341463414,
+      "caught": 5,
+      "recall": 0.3333333333333333,
+      "recall_ci95": [
+        0.1517632443971473,
+        0.5828645226148023
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "SE",
+      "labelled": 79,
+      "negatives": 10,
+      "negative_rate": 0.12658227848101267,
+      "flagged": 18,
+      "flag_rate": 0.22784810126582278,
+      "caught": 3,
+      "recall": 0.3,
+      "recall_ci95": [
+        0.10779126740630099,
+        0.6032218525388546
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "AL",
+      "labelled": 63,
+      "negatives": 7,
+      "negative_rate": 0.1111111111111111,
+      "flagged": 27,
+      "flag_rate": 0.42857142857142855,
+      "caught": 2,
+      "recall": 0.2857142857142857,
+      "recall_ci95": [
+        0.08221892400405678,
+        0.6410655481673808
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "TO",
+      "labelled": 53,
+      "negatives": 2,
+      "negative_rate": 0.03773584905660377,
+      "flagged": 10,
+      "flag_rate": 0.18867924528301888,
+      "caught": 0,
+      "recall": 0.0,
+      "recall_ci95": [
+        0.0,
+        0.6576197724933469
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "RO",
+      "labelled": 36,
+      "negatives": 4,
+      "negative_rate": 0.1111111111111111,
+      "flagged": 7,
+      "flag_rate": 0.19444444444444445,
+      "caught": 1,
+      "recall": 0.25,
+      "recall_ci95": [
+        0.04558726080970055,
+        0.6993581574175981
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "AM",
+      "labelled": 29,
+      "negatives": 6,
+      "negative_rate": 0.20689655172413793,
+      "flagged": 5,
+      "flag_rate": 0.1724137931034483,
+      "caught": 3,
+      "recall": 0.5,
+      "recall_ci95": [
+        0.1876163064826506,
+        0.8123836935173494
+      ],
+      "interpretable": false
+    },
+    {
+      "state": "AC",
+      "labelled": 10,
+      "negatives": 0,
+      "negative_rate": 0.0,
+      "flagged": 2,
+      "flag_rate": 0.2,
+      "caught": 0,
+      "recall": null,
+      "recall_ci95": null,
+      "interpretable": false
+    },
+    {
+      "state": "AP",
+      "labelled": 10,
+      "negatives": 0,
+      "negative_rate": 0.0,
+      "flagged": 0,
+      "flag_rate": 0.0,
+      "caught": 0,
+      "recall": null,
+      "recall_ci95": null,
+      "interpretable": false
+    },
+    {
+      "state": "RR",
+      "labelled": 10,
+      "negatives": 1,
+      "negative_rate": 0.1,
+      "flagged": 6,
+      "flag_rate": 0.6,
+      "caught": 1,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "interpretable": false
+    }
+  ]
+}
