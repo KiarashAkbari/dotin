@@ -145,6 +145,30 @@ class EvidenceTables(unittest.TestCase):
             bridge.write_typed(mock.Mock(), pd.DataFrame({"x": [1]}))
 
 
+class Q4AndIdCollationTests(unittest.TestCase):
+    """Offline guards for the 2026-11-29 Q4 change (report.md, section 4.4)."""
+
+    def test_every_32_character_id_in_001_is_byte_ordered_and_hex_checked(self):
+        import re
+        ddl = (STAGE2 / "sql" / "001_create_olist_schema.sql").read_text(encoding="utf-8")
+        columns = re.findall(r"^\s+(\w+)\s+VARCHAR\(32\)([^,\n]*)", ddl, re.MULTILINE)
+        self.assertEqual(len(columns), 12)
+        for name, rest in columns:
+            with self.subTest(column=name):
+                self.assertIn('COLLATE "C"', rest)
+                # Hex-only ids sort the same under "C" and any locale, so the
+                # collation changes speed, not the order of any result.
+                self.assertRegex(ddl, rf"CHECK \({name} ~ '\^\[0-9a-f\]\{{32\}}\$'\)")
+
+    def test_q4_probes_deduplicated_pairs_in_order_id_order(self):
+        source = bench.read_query(STAGE2 / "sql" / "queries" / "q4_top_sellers.sql")
+        self.assertIn("seller_orders AS MATERIALIZED", source)
+        self.assertIn("SELECT DISTINCT i.order_id, i.seller_id", source)
+        self.assertIn("ORDER BY i.order_id, i.seller_id", source)
+        previous = STAGE2 / "sql" / "rejected" / "q4-unsorted-probes-20261129" / "q4_top_sellers.sql"
+        self.assertTrue(previous.exists())
+
+
 class NoStringBuiltSqlTests(unittest.TestCase):
     """Spec 8: no query text built by f-strings, % or + in the package."""
 

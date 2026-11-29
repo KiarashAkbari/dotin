@@ -63,6 +63,53 @@ INSERT INTO olist.order_reviews
 (repeat('7',32), repeat('1',32), 4, '2018-02-09');
 """
 
+# Q4 needs more than 20 sellers to exercise its LIMIT: 25 generated sellers plus
+# two tied at the top (same revenue, the seller_id tie-break decides), orders
+# with several items of one seller, orders shared by two sellers, 0/1/2 reviews
+# per order, canceled and unavailable orders, NULL and negative preparation.
+Q4_MANY_SELLERS = """
+INSERT INTO olist.sellers
+SELECT md5('seller' || g), '00123', 'city', 'SP' FROM generate_series(1, 27) AS g;
+INSERT INTO olist.orders (order_id, customer_id, order_status,
+order_purchase_timestamp, order_approved_at, order_delivered_carrier_date,
+order_delivered_customer_date, order_estimated_delivery_date)
+SELECT md5('order' || g), repeat('a',32),
+       CASE WHEN g % 11 = 0 THEN 'canceled' WHEN g % 13 = 0 THEN 'unavailable'
+            ELSE 'delivered' END,
+       TIMESTAMP '2018-01-01' + g * INTERVAL '1 day',
+       CASE WHEN g % 7 = 0 THEN NULL
+            ELSE TIMESTAMP '2018-01-02' + g * INTERVAL '1 day' END,
+       CASE WHEN g % 6 = 0 THEN NULL
+            WHEN g % 9 = 0 THEN TIMESTAMP '2018-01-01' + g * INTERVAL '1 day'
+            ELSE TIMESTAMP '2018-01-02 07:30' + g * INTERVAL '1 day'
+                 + (g % 5) * INTERVAL '1 day' END,
+       TIMESTAMP '2018-01-12' + g * INTERVAL '1 day',
+       TIMESTAMP '2018-01-15' + g * INTERVAL '1 day'
+FROM generate_series(1, 90) AS g;
+INSERT INTO olist.order_items
+SELECT md5('order' || g), k, repeat('d',32), md5('seller' || ((g * k) % 25 + 1)),
+       TIMESTAMP '2018-01-05' + g * INTERVAL '1 day', (g * 7) % 50 + k, g % 4
+FROM generate_series(1, 90) AS g, generate_series(1, 1 + g % 3) AS k;
+INSERT INTO olist.orders (order_id, customer_id, order_status,
+order_purchase_timestamp, order_approved_at, order_delivered_carrier_date,
+order_delivered_customer_date, order_estimated_delivery_date)
+SELECT md5('tie' || g), repeat('a',32), 'delivered', '2018-05-01', '2018-05-01',
+       '2018-05-03', '2018-05-06', '2018-05-10'
+FROM generate_series(26, 27) AS g;
+INSERT INTO olist.order_items
+SELECT md5('tie' || g), 1, repeat('d',32), md5('seller' || g), '2018-05-02', 900, 100
+FROM generate_series(26, 27) AS g;
+INSERT INTO olist.order_reviews
+(review_id, order_id, review_score, review_creation_date)
+SELECT md5('review' || g), md5('order' || g), g % 5 + 1,
+       TIMESTAMP '2018-06-01'
+FROM generate_series(1, 90) AS g WHERE g % 4 <> 0
+UNION ALL
+SELECT md5('second' || g), md5('order' || g), (g + 2) % 5 + 1,
+       TIMESTAMP '2018-06-02'
+FROM generate_series(1, 90) AS g WHERE g % 4 <> 0 AND g % 3 = 0;
+"""
+
 QUERIES = (
     "q1_monthly_category_sales.sql",
     "q2_delivery_by_state_month.sql",
@@ -210,6 +257,52 @@ EXECUTE FUNCTION olist.reject_snapshot_insert();
             with self.subTest(query=filename):
                 self.assertEqual(rounded(self.query(filename)),
                                  rounded(self.query(filename, "baseline")))
+
+    def test_q4_rewrite_keeps_the_rows_of_the_baseline_and_previous_version(self):
+        """2026-11-29 rewrite (sorted, deduplicated probes): same 20 rows as
+        sql/baseline/ and as the version it replaced, on data with more than
+        20 sellers, a tie at the top, multi-item and multi-seller orders,
+        orders with 0, 1 and 2 reviews and inactive orders."""
+        self.add_second_month()
+        self.conn.execute(sa.text(Q4_MANY_SELLERS))
+        shape = self.conn.execute(sa.text("""
+            SELECT
+              (SELECT COUNT(DISTINCT seller_id) FROM olist.order_items) AS sellers,
+              (SELECT COUNT(*) FROM (SELECT order_id FROM olist.order_items
+                 GROUP BY order_id HAVING COUNT(DISTINCT seller_id) > 1) m) AS shared,
+              (SELECT COUNT(*) FROM (SELECT order_id, seller_id FROM olist.order_items
+                 GROUP BY 1, 2 HAVING COUNT(*) > 1) d) AS multi_item,
+              (SELECT COUNT(*) FROM (SELECT order_id FROM olist.order_reviews
+                 GROUP BY order_id HAVING COUNT(*) > 1) r) AS twice_reviewed
+        """)).mappings().one()
+        self.assertGreater(shape["sellers"], 20)
+        self.assertGreater(shape["shared"], 0)
+        self.assertGreater(shape["multi_item"], 0)
+        self.assertGreater(shape["twice_reviewed"], 0)
+        current = rounded(self.query("q4_top_sellers.sql"))
+        self.assertEqual(len(current), 20)
+        self.assertEqual(current[0]["revenue"], current[1]["revenue"])
+        self.assertLess(current[0]["seller_id"], current[1]["seller_id"])
+        self.assertEqual(current, rounded(self.query("q4_top_sellers.sql", "baseline")))
+        self.assertEqual(current, rounded(self.query(
+            "q4_top_sellers.sql", "rejected/q4-unsorted-probes-20261129")))
+
+    def test_id_columns_compare_bytes_not_locale_rules(self):
+        """001 declares every 32-character id COLLATE "C" (Q4/Q5 probe speed on
+        a database whose default collation is a locale one)."""
+        rows = self.conn.execute(sa.text("""
+            SELECT c.table_name, c.column_name, c.collation_name
+            FROM information_schema.columns AS c
+            JOIN information_schema.tables AS t
+              ON t.table_schema = c.table_schema AND t.table_name = c.table_name
+            WHERE c.table_schema = 'olist' AND t.table_type = 'BASE TABLE'
+              AND c.data_type = 'character varying'
+              AND c.character_maximum_length = 32
+            ORDER BY 1, 2""")).all()
+        self.assertEqual(len(rows), 12)
+        for table, column, collation in rows:
+            with self.subTest(column=f"{table}.{column}"):
+                self.assertEqual(collation, "C")
 
     def test_q1_hybrid_is_correct_with_an_empty_partial_and_full_snapshot(self):
         self.add_second_month()
