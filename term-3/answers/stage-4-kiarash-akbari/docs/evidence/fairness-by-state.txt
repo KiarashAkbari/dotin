@@ -1,6 +1,6 @@
 fairness by customer_state -- scripts/fairness_by_state.py
-run_id: run-20261129T175350Z  model: hgb.d3  boundary: 2018-05-31
-server: PostgreSQL 16.4  machine: agent sandbox (aarch64, 2 vCPU), fresh chain 2026-11-29, 119 s, exit 0
+run_id: run-20261129T165500Z  model: hgb.d3  boundary: 2018-05-31
+server: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)  machine: rash-ThinkPad-L14-Gen-1, chain of 2026-11-29
 rows: capstone.order_score (window eval) x capstone.v_order_label x olist.customers
 
 share: 0.1  (one global quota over the labelled evaluation orders)
