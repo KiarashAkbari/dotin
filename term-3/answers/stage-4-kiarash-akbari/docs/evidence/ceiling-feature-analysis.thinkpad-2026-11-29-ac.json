@@ -1,0 +1,209 @@
+{
+  "config": "config/capstone.default.toml",
+  "ceiling_ms": 500.0,
+  "frame_rows": 99281,
+  "settings": {},
+  "before": {
+    "runs_ms": [
+      486.882,
+      394.054,
+      401.036,
+      403.917,
+      432.832,
+      441.558,
+      445.516,
+      472.231,
+      435.13,
+      435.598,
+      429.309,
+      422.533,
+      428.791,
+      424.867,
+      428.438,
+      422.994,
+      425.036,
+      422.984,
+      432.186,
+      422.823,
+      433.22,
+      420.44,
+      425.325,
+      430.727,
+      421.469,
+      423.524,
+      420.485,
+      428.523,
+      426.674,
+      420.344
+    ],
+    "best_ms": 394.054,
+    "best_repeat": 2,
+    "below_ceiling": 30,
+    "mean_ms": 428.648,
+    "worst_ms": 486.882,
+    "spread_ms": 92.828,
+    "ceiling_ms": 500.0,
+    "ceiling_margin_ms": 105.946,
+    "passes": true,
+    "read_ms": 878.044,
+    "trend_ms": -7.063,
+    "straddles_ceiling": false
+  },
+  "after": {
+    "runs_ms": [
+      419.816,
+      423.446,
+      426.885,
+      422.068,
+      431.504,
+      424.138,
+      426.163,
+      424.676,
+      428.004,
+      428.153,
+      426.339,
+      429.084,
+      425.343,
+      425.977,
+      430.527,
+      424.907,
+      428.972,
+      423.637,
+      428.741,
+      425.697,
+      425.243,
+      422.281,
+      431.927,
+      465.628,
+      498.143,
+      428.086,
+      422.119,
+      425.382,
+      425.207,
+      421.265
+    ],
+    "best_ms": 419.816,
+    "best_repeat": 1,
+    "below_ceiling": 30,
+    "mean_ms": 429.645,
+    "worst_ms": 498.143,
+    "spread_ms": 78.327,
+    "ceiling_ms": 500.0,
+    "ceiling_margin_ms": 80.184,
+    "passes": true,
+    "read_ms": 892.174,
+    "trend_ms": 7.007,
+    "straddles_ceiling": false
+  },
+  "tuned": null,
+  "control": null,
+  "gain_split": null,
+  "plan_shapes": {
+    "before_analyze": "Workers Launched: 1, no spill; execution 430.173 ms",
+    "after_analyze": "Workers Launched: 1, no spill; execution 429.808 ms",
+    "tuned": null
+  },
+  "plan_shapes_compared": {
+    "before_analyze": [
+      "Gather  (cost=16149.88..33161.11 rows=99282 width=261)",
+      "Workers Planned: 1",
+      "Workers Launched: 1",
+      "->  Hash Left Join  (cost=15149.88..22232.91 rows=58401 width=261)",
+      "->  Parallel Hash Left Join  (cost=15147.28..19294.23 rows=58401 width=289)",
+      "->  Parallel Hash Left Join  (cost=12553.26..16546.90 rows=58401 width=257)",
+      "->  Parallel Hash Left Join  (cost=9787.13..13627.45 rows=58401 width=248)",
+      "->  Parallel Hash Left Join  (cost=7191.01..10878.02 rows=58401 width=191)",
+      "->  Parallel Hash Right Join  (cost=4404.99..7938.68 rows=58401 width=175)",
+      "->  Hash Left Join  (cost=1281.04..4662.36 rows=58039 width=118)",
+      "->  Hash Left Join  (cost=102.64..3331.59 rows=58039 width=128)",
+      "->  Parallel Seq Scan on mv_order_item_rollup i  (cost=0.00..3076.39 rows=58039 width=158)",
+      "->  Seq Scan on sellers s  (cost=0.00..63.95 rows=3095 width=36)",
+      "->  Seq Scan on products pr  (cost=0.00..766.51 rows=32951 width=56)",
+      "->  Parallel Seq Scan on orders o  (cost=0.00..2393.95 rows=58401 width=90)",
+      "->  Parallel Seq Scan on mv_customer_order_history h  (cost=0.00..2056.01 rows=58401 width=49)",
+      "->  Parallel Seq Scan on mv_order_payment_rollup p  (cost=0.00..1864.94 rows=58494 width=57)",
+      "->  Parallel Seq Scan on customers c  (cost=0.00..2034.95 rows=58495 width=42)",
+      "->  Parallel Seq Scan on mv_order_centroids geo  (cost=0.00..1864.01 rows=58401 width=65)",
+      "->  Seq Scan on product_category_name_translation t  (cost=0.00..1.71 rows=71 width=34)"
+    ],
+    "after_analyze": [
+      "Gather  (cost=16149.88..33161.11 rows=99282 width=261)",
+      "Workers Planned: 1",
+      "Workers Launched: 1",
+      "->  Hash Left Join  (cost=15149.88..22232.91 rows=58401 width=261)",
+      "->  Parallel Hash Left Join  (cost=15147.28..19294.23 rows=58401 width=289)",
+      "->  Parallel Hash Left Join  (cost=12553.26..16546.90 rows=58401 width=257)",
+      "->  Parallel Hash Left Join  (cost=9787.13..13627.45 rows=58401 width=248)",
+      "->  Parallel Hash Left Join  (cost=7191.01..10878.02 rows=58401 width=191)",
+      "->  Parallel Hash Right Join  (cost=4404.99..7938.68 rows=58401 width=175)",
+      "->  Hash Left Join  (cost=1281.04..4662.36 rows=58039 width=118)",
+      "->  Hash Left Join  (cost=102.64..3331.59 rows=58039 width=128)",
+      "->  Parallel Seq Scan on mv_order_item_rollup i  (cost=0.00..3076.39 rows=58039 width=158)",
+      "->  Seq Scan on sellers s  (cost=0.00..63.95 rows=3095 width=36)",
+      "->  Seq Scan on products pr  (cost=0.00..766.51 rows=32951 width=56)",
+      "->  Parallel Seq Scan on orders o  (cost=0.00..2393.95 rows=58401 width=90)",
+      "->  Parallel Seq Scan on mv_customer_order_history h  (cost=0.00..2056.01 rows=58401 width=49)",
+      "->  Parallel Seq Scan on mv_order_payment_rollup p  (cost=0.00..1864.94 rows=58494 width=57)",
+      "->  Parallel Seq Scan on customers c  (cost=0.00..2034.95 rows=58495 width=42)",
+      "->  Parallel Seq Scan on mv_order_centroids geo  (cost=0.00..1864.01 rows=58401 width=65)",
+      "->  Seq Scan on product_category_name_translation t  (cost=0.00..1.71 rows=71 width=34)"
+    ],
+    "tuned": null
+  },
+  "plans_moved": {
+    "analyze": false,
+    "setting": false
+  },
+  "parallel_cap": null,
+  "plan_estimate_drift": {
+    "estimated_rows": 99282,
+    "actual_rows": 99281,
+    "pct": 0.0010072420704868002
+  },
+  "statistics_provenance": {
+    "sources": 2,
+    "per_source": {
+      "external_municipio": {
+        "author": "manual",
+        "minutes_ago": 12.1,
+        "separation_minutes": 0.0
+      },
+      "mv_external_density": {
+        "author": "manual",
+        "minutes_ago": 12.1,
+        "separation_minutes": 0.0
+      }
+    },
+    "auto": [],
+    "never_statted": [],
+    "newest_minutes": 12.1,
+    "separation_minutes": 0.0
+  },
+  "witness_lines": {
+    "setting_inert": null,
+    "statistics": "  statistics already current: the *untuned* plan estimates 99,282 rows against 99,281 it actually returned (0.00% off), so there was no stale estimate for this `ANALYZE` to correct -- `ANALYZE` earns credit only on a frame rebuilt without it, and repeating this command on this database cannot change that. Statistics were already current; headroom under the 500 ms line has to come from the query, not from the statistics",
+    "provenance": "  the newest statistics on all 2 sources are from a manual ANALYZE (newest 12 min ago) -- which this script's own previous round writes, so `before` is the frame as the last `ANALYZE` left it and not as the build did. autovacuum has had no turn since, so nothing here separates the two and the pair cannot price the step either way"
+  },
+  "attribution": {
+    "analyze": "noise",
+    "setting": "not measured"
+  },
+  "noise_bounds": {
+    "analyze": {
+      "observed_ms": -25.762,
+      "spread_ms": 92.828,
+      "spread_of": "the untuned state",
+      "first_spread_ms": 92.828,
+      "second_spread_ms": 78.327,
+      "inside_noise": true
+    },
+    "setting": null
+  },
+  "frame_rows_read": 99281,
+  "verdict": "finding: the frame already meets the ceiling (394.1 ms best of 30/30 repeats under 500 ms); this run is context, not a fix",
+  "verdict_tuned": null,
+  "exit": {
+    "code": 0,
+    "note": "note: the untuned state and the ANALYZE state met 500 ms outside its own interval, so the ceiling is met on this machine at this repeat count -- but the attribution above is what `report.md` copies, and `noise` or `ordering` there means this is not a fix *by the setting*"
+  }
+}
