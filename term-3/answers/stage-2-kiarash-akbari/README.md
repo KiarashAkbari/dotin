@@ -27,6 +27,7 @@ Python 3.12.16، ماشین مشترک ۲ هسته‌ای، سندباکس) در
 | پنج کوئری داشبورد، ۱۵ اجرای اندازه‌گیری‌شده (ThinkPadِ دانشجو 2026-11-29) | Q1، Q2، Q3 و Q5 در همهٔ اجراها زیر ۲۰۰ms؛ **Q4 در هر ۱۵ اجرا بالای ۲۰۰ms** (میانه 210.907، بیشینه 212.412). در سندباکس 2026-11-25 هر پنج زیر ۲۰۰ms بودند (جدول پایین) | `benchmark-final.json` |
 | `tests/` با `TEST_DATABASE_URL` (ThinkPadِ دانشجو 2026-11-29؛ سندباکس 2026-11-25 هم همین) | `Ran 72 tests`، `OK`، صفر skip | (پیش از این شاخه: 46 OK) |
 | `tests/` بدون پایگاه‌داده | `Ran 72 tests`، `OK (skipped=32)` | skip قبولی حساب نمی‌شود |
+| اصلاح Q4، شاخهٔ `fix/stage-2-q4-tuning` (**سندباکس** 2026-11-29) | Q4 از میانه/بیشینهٔ 163.1/164.6 به 143.0/148.4ms (دیتابیس `C`)، و در دیتابیس با collation پیش‌فرض ICU `en-US` از 194.8/198.0 به 143.0/145.7ms؛ خروجی یکسان. تست‌ها: با پایگاه‌داده `Ran 76 tests`، `OK`، صفر skip؛ بدون پایگاه‌داده `Ran 76 tests`، `OK (skipped=34)`. **ThinkPad: باید روی ماشین دانشجو اندازه‌گیری شود** | `docs/evidence/q4-tuning-sandbox-2026-11-29.json`، `report.md` بخش ۴ |
 
 شواهد قدیمی‌تر PostgreSQL و CLI (اجرای مالک پروژه روی `olist_stage2_test`) در `docs/evidence/` و بخش «بارگذاری خروجی مرحلهٔ اول» همین فایل است.
 
@@ -102,10 +103,14 @@ cd ../stage-2-kiarash-akbari
 | Q1 | 333.723 / 336.961 | 9.836 / 16.339 | 317.236 → 7.85 | snapshot ماه‌های بسته + محاسبهٔ زندهٔ ماه‌های باز (نه Index) |
 | Q2 | 133.025 / 136.015 | 98.701 / 107.592 | 151.142 → 112.744 | CTE `MATERIALIZED` (بدون Index) |
 | Q3 | 189.452 / 190.847 | 145.708 / 153.526 | 201.74 → 155.568 | Index پوشای نظرها، تجمیع جریانی |
-| Q4 | 406.237 / 417.318 | **210.907 / 212.412** | 450.441 → 187.516 | اول ۲۰ فروشنده، بعد جزئیات با کلید |
+| Q4 | 406.237 / 417.318 | **210.907 / 212.412** (نسخهٔ پیشین Q4) | 450.441 → 187.516 | اول ۲۰ فروشنده، بعد جزئیات با کلید؛ از 2026-11-29 جست‌وجوها مرتب و یکتا، شناسه‌ها `COLLATE "C"` (پایین) |
 | Q5 | 512.372 / 521.183 | 173.757 / 175.19 | 460.547 → 155.575 | یک WindowAgg روی Index پرداخت + `GROUPING SETS` |
 
-شاهد: ستون‌های ThinkPad، «قبل» از `data/curated/evidence/before-after.json` و «بعد» از `data/curated/evidence/benchmark-final.json` (کامیت `4c92ce9`)؛ ستون سندباکس از همان دو فایل در کامیت `dc24351`. خروجی قبل و بعد در هر پنج کوئری یکی است (`same_result`). **روی ThinkPadِ دانشجو Q4 بودجهٔ ۲۰۰ms را رعایت نمی‌کند**: هر ۱۵ اجرا بین 209.9 و 212.4ms بود (`all_runs_under_budget: false`)؛ در سندباکس با حاشیهٔ کم زیر مرز بود. Q3 و Q5 روی ThinkPad کمتر از ۵۰ms با مرز فاصله دارند. شواهد اکتبر تاریخی‌اند: `data/curated/benchmark-final-2026102*.json` به نسخهٔ materialized view کوئری‌ها تعلق دارد و `q2-cte-comparison-*.json` به بازنویسی Q2.
+شاهد: ستون‌های ThinkPad، «قبل» از `data/curated/evidence/before-after.json` و «بعد» از `data/curated/evidence/benchmark-final.json` (کامیت `4c92ce9`)؛ ستون سندباکس از همان دو فایل در کامیت `dc24351`. خروجی قبل و بعد در هر پنج کوئری یکی است (`same_result`). **روی ThinkPadِ دانشجو Q4 بودجهٔ ۲۰۰ms را رعایت نمی‌کند**: هر ۱۵ اجرا بین 209.9 و 212.4ms بود (`all_runs_under_budget: false`)؛ در سندباکس با حاشیهٔ کم زیر مرز بود. Q3 و Q5 روی ThinkPad کمتر از ۵۰ms با مرز فاصله دارند.
+
+**اصلاح Q4 (2026-11-29).** دو تغییر داده شد. اول، `sql/queries/q4_top_sellers.sql` جفت‌های یکتای (سفارش، فروشنده) ۲۰ فروشندهٔ برتر را یک بار و به ترتیب `order_id` می‌سازد و بعد در `ix_orders_dispatch_cover` و `ix_order_reviews_order_score` جست‌وجو می‌کند. نسخهٔ پیشین هر کالا را جدا جست‌وجو می‌کرد و نظرها را به ترتیب جدول hash می‌خواند. دوم، دوازده ستون شناسه در `sql/001_create_olist_schema.sql` `COLLATE "C"` شدند تا مقایسهٔ کلیدها به collation پیش‌فرض دیتابیس وابسته نباشد. Index، snapshot یا view تازه‌ای اضافه نشد و خروجی یکی است. عددهای سندباکس در جدول «وضعیت شواهد» بالاست و علت و پلن در `report.md` (بخش ۴، «اصلاح Q4») آمده است. ستون ThinkPad جدول بالا هنوز نسخهٔ پیشین را نشان می‌دهد و **نسخهٔ جدید باید روی ماشین دانشجو اندازه‌گیری شود**. چون متن 001 عوض شده، پایگاه‌داده باید با `load-database --reset` دوباره ساخته شود. بدون `--reset`، loader با `SQL migration checksum mismatch` متوقف می‌شود. `solution.ipynb` هم باید با `scripts/build_solution_notebook.py` از نو ساخته و با `scripts/run_notebook.py` اجرا شود.
+
+شواهد اکتبر تاریخی‌اند: `data/curated/benchmark-final-2026102*.json` به نسخهٔ materialized view کوئری‌ها تعلق دارد و `q2-cte-comparison-*.json` به بازنویسی Q2.
 
 ## تست‌های نیازمند PostgreSQL
 
@@ -132,7 +137,7 @@ unset PGPASSWORD TEST_DATABASE_URL
 
 اگر از محیط مرحلهٔ اول استفاده می‌کنید، به‌جای `.venv/bin/python` بنویسید `../stage-1-kiarash-akbari/.venv/bin/python`. `unset TEST_DATABASE_URL` مهم است: اگر در shell بماند، اجرای بعدی بدون رمز با خطای احراز هویت تست‌های PostgreSQL را خطا می‌کند.
 
-`test_factory_sink_sql.py` به دیتابیس نیاز ندارد و متن `009` و جایگاه `004` را با قرارداد loader مقایسه می‌کند. `test_olist_perf.py` بیشتر آفلاین است (هش نتیجه، پلن، تنظیمات، نبود SQL ساخته‌شده با الحاق رشته) و دو آزمون PostgreSQL دارد (نوع ستون‌های `to_sql`، نبود session باقی‌مانده). `test_postgres_integration.py` علاوه بر fixture قبلی، برابری هر کوئری بهینه با نسخهٔ `sql/baseline/`، درستی Q1 با snapshot خالی/ناقص/کامل، Procedure بازه‌ای و قید یکتایی snapshot را می‌آزماید. فایل‌های PostgreSQL بدون `TEST_DATABASE_URL` skip می‌شوند. اجرای کامل این شاخه با پایگاه‌داده: `Ran 72 tests`، `OK`، صفر skip.
+`test_factory_sink_sql.py` به دیتابیس نیاز ندارد و متن `009` و جایگاه `004` را با قرارداد loader مقایسه می‌کند. `test_olist_perf.py` بیشتر آفلاین است (هش نتیجه، پلن، تنظیمات، نبود SQL ساخته‌شده با الحاق رشته) و دو آزمون PostgreSQL دارد (نوع ستون‌های `to_sql`، نبود session باقی‌مانده). `test_postgres_integration.py` علاوه بر fixture قبلی، برابری هر کوئری بهینه با نسخهٔ `sql/baseline/`، درستی Q1 با snapshot خالی/ناقص/کامل، Procedure بازه‌ای و قید یکتایی snapshot را می‌آزماید. فایل‌های PostgreSQL بدون `TEST_DATABASE_URL` skip می‌شوند. اجرای کامل این شاخه با پایگاه‌داده: `Ran 72 tests`، `OK`، صفر skip. شاخهٔ `fix/stage-2-q4-tuning` دو آزمون PostgreSQL اضافه می‌کند: برابری Q4 جدید با baseline و نسخهٔ پیشین روی داده‌ای با بیش از ۲۰ فروشنده، و `COLLATE "C"` ستون‌های شناسه. دو آزمون آفلاین هم اضافه می‌شود: متن 001 و ترتیب جست‌وجوی Q4. نتیجه در سندباکس: با پایگاه‌داده `Ran 76 tests`، `OK`، صفر skip؛ بدون آن `Ran 76 tests`، `OK (skipped=34)`.
 
 اجرای کامل CLI روی دیتابیس یک‌بارمصرف، بدون دست‌زدن به `olist_db`: یک کپی از config بسازید که فقط نام دیتابیس را عوض می‌کند، آن را commit نکنید و رمز را فقط در همان shell تنظیم کنید.
 

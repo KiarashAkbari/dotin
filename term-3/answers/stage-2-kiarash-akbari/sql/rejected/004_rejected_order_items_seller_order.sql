@@ -15,6 +15,12 @@
 -- about 2 ms of each other, while the index adds a large structure to every
 -- order_items insert. An index without a measured gain is not kept.
 --
+-- Re-check 2026-11-29 (sandbox, after the Q4 rewrite that sorts the top-20
+-- (order, seller) pairs by order_id): rejected_indexes() measured a median of
+-- 129.5 ms with the index and 140.5 ms without, so it now saves about 11 ms.
+-- Still not added: Q4 keeps about 50 ms of margin in the sandbox without it.
+-- Revisit with the ThinkPad numbers of the next notebook run.
+--
 -- Evidence (built inside a rolled-back transaction by
 -- olist_perf.evidence.rejected_indexes): data/curated/evidence/index-evidence.json,
 -- key "rejected_indexes".
