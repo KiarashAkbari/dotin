@@ -17,8 +17,8 @@
   {
    "table_name": "monthly_category_snapshot",
    "index_name": "uq_monthly_category_snapshot_grain",
-   "index_bytes": 122880,
-   "table_bytes": 237568,
+   "index_bytes": 73728,
+   "table_bytes": 122880,
    "from_004": false
   },
   {
@@ -140,35 +140,35 @@
     "ix_orders_dispatch_cover"
    ],
    "with_004_indexes_ms": [
-    1736.0,
-    1555.1,
-    1660.9
+    1533.1,
+    2158.6,
+    1970.1
    ],
    "without_004_indexes_ms": [
-    940.1,
-    810.5,
-    1278.8
+    1184.0,
+    1217.8,
+    980.1
    ],
-   "median_with_ms": 1660.9,
-   "median_without_ms": 940.1,
-   "slowdown_ratio": 1.767
+   "median_with_ms": 1970.1,
+   "median_without_ms": 1184.0,
+   "slowdown_ratio": 1.664
   },
   "order_items": {
    "rows_inserted": 112650,
    "indexes_004": [],
    "with_004_indexes_ms": [
-    1647.0,
-    1785.4,
-    1606.3
+    1838.5,
+    1936.2,
+    1729.8
    ],
    "without_004_indexes_ms": [
-    1665.2,
-    1933.6,
-    1605.4
+    1898.2,
+    1721.2,
+    1701.7
    ],
-   "median_with_ms": 1647.0,
-   "median_without_ms": 1665.2,
-   "slowdown_ratio": 0.989
+   "median_with_ms": 1838.5,
+   "median_without_ms": 1721.2,
+   "slowdown_ratio": 1.068
   },
   "order_reviews": {
    "rows_inserted": 99224,
@@ -176,18 +176,18 @@
     "ix_order_reviews_order_score"
    ],
    "with_004_indexes_ms": [
-    2136.5,
-    2206.5,
-    2414.5
+    1810.5,
+    2086.6,
+    1844.0
    ],
    "without_004_indexes_ms": [
-    1669.6,
-    1694.9,
-    1157.7
+    1461.9,
+    1397.3,
+    1559.7
    ],
-   "median_with_ms": 2206.5,
-   "median_without_ms": 1669.6,
-   "slowdown_ratio": 1.322
+   "median_with_ms": 1844.0,
+   "median_without_ms": 1461.9,
+   "slowdown_ratio": 1.261
   },
   "payments": {
    "rows_inserted": 103886,
@@ -195,18 +195,18 @@
     "ix_payments_order_type_inst"
    ],
    "with_004_indexes_ms": [
-    1316.8,
-    1323.2,
-    1337.5
+    1492.5,
+    1422.9,
+    1444.9
    ],
    "without_004_indexes_ms": [
-    833.2,
-    846.9,
-    1045.4
+    1001.6,
+    976.1,
+    998.9
    ],
-   "median_with_ms": 1323.2,
-   "median_without_ms": 846.9,
-   "slowdown_ratio": 1.563
+   "median_with_ms": 1444.9,
+   "median_without_ms": 998.9,
+   "slowdown_ratio": 1.447
   }
  },
  "rebuilt_sizes": [

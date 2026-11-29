@@ -2,32 +2,32 @@
  "q1_monthly_category_sales.sql": {
   "before": {
    "elapsed_ms": [
-    333.875,
-    335.844,
-    333.723,
-    333.118,
-    333.943,
-    331.383,
-    335.873,
-    335.247,
-    333.232,
-    332.078,
-    334.157,
-    333.182,
-    336.961,
-    332.258,
-    332.646
+    349.098,
+    334.067,
+    318.534,
+    298.593,
+    290.61,
+    294.411,
+    292.169,
+    288.893,
+    289.658,
+    290.527,
+    290.846,
+    294.425,
+    290.703,
+    290.133,
+    287.89
    ],
-   "median_ms": 333.723,
-   "p95_ms": 336.961,
-   "max_ms": 336.961,
+   "median_ms": 290.846,
+   "p95_ms": 349.098,
+   "max_ms": 349.098,
    "under_budget_median": false,
    "all_runs_under_budget": false,
    "rows": 1282,
    "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
    "sql_sha256": "993e52e2012ffe919e0d2239aeb11bb3430ff2c7107a9dec5b163c0625161239",
-   "server_execution_ms": 359.321,
-   "planning_ms": 0.503,
+   "server_execution_ms": 314.09,
+   "planning_ms": 0.411,
    "scans": {
     "seq_scan": [
      "order_items",
@@ -42,44 +42,44 @@
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 111253,
+     "est_rows": 111151,
      "actual_rows": 1282,
      "loops": 1,
-     "total_cost": 23524.49,
-     "actual_total_ms": 357.457
+     "total_cost": 23509.48,
+     "actual_total_ms": 311.603
     },
     {
      "depth": 1,
      "node": "Sort",
      "relation": null,
      "index": null,
-     "est_rows": 111253,
+     "est_rows": 111151,
      "actual_rows": 112101,
      "loops": 1,
-     "total_cost": 19630.64,
-     "actual_total_ms": 327.622
+     "total_cost": 19619.19,
+     "actual_total_ms": 281.073
     },
     {
      "depth": 2,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 111253,
+     "est_rows": 111151,
      "actual_rows": 112101,
      "loops": 1,
-     "total_cost": 10027.56,
-     "actual_total_ms": 128.405
+     "total_cost": 10025.66,
+     "actual_total_ms": 127.535
     },
     {
      "depth": 3,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 111253,
+     "est_rows": 111151,
      "actual_rows": 112101,
      "loops": 1,
-     "total_cost": 8000.83,
-     "actual_total_ms": 80.221
+     "total_cost": 7999.7,
+     "actual_total_ms": 80.078
     },
     {
      "depth": 4,
@@ -90,29 +90,29 @@
      "actual_rows": 112650,
      "loops": 1,
      "total_cost": 3425.5,
-     "actual_total_ms": 6.443
+     "actual_total_ms": 6.561
     },
     {
      "depth": 4,
      "node": "Hash",
      "relation": null,
      "index": null,
-     "est_rows": 98208,
+     "est_rows": 98118,
      "actual_rows": 98207,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 29.141
+     "actual_total_ms": 29.319
     },
     {
      "depth": 5,
      "node": "Seq Scan",
      "relation": "orders",
      "index": null,
-     "est_rows": 98208,
+     "est_rows": 98118,
      "actual_rows": 98207,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 16.253
+     "actual_total_ms": 16.629
     },
     {
      "depth": 3,
@@ -123,7 +123,7 @@
      "actual_rows": 32951,
      "loops": 1,
      "total_cost": 766.51,
-     "actual_total_ms": 7.517
+     "actual_total_ms": 7.884
     },
     {
      "depth": 4,
@@ -134,38 +134,38 @@
      "actual_rows": 32951,
      "loops": 1,
      "total_cost": 766.51,
-     "actual_total_ms": 3.204
+     "actual_total_ms": 3.405
     }
    ]
   },
   "after": {
    "elapsed_ms": [
-    10.11,
-    10.042,
-    10.581,
-    9.576,
-    19.329,
-    19.133,
-    19.852,
-    21.291,
-    21.809,
-    21.543,
-    22.597,
-    21.783,
-    21.448,
-    21.647,
-    22.243
+    9.842,
+    10.572,
+    10.034,
+    18.048,
+    19.462,
+    20.553,
+    19.958,
+    18.13,
+    19.777,
+    21.528,
+    21.924,
+    22.293,
+    21.379,
+    19.165,
+    19.877
    ],
-   "median_ms": 21.291,
-   "p95_ms": 22.597,
-   "max_ms": 22.597,
+   "median_ms": 19.777,
+   "p95_ms": 22.293,
+   "max_ms": 22.293,
    "under_budget_median": true,
    "all_runs_under_budget": true,
    "rows": 1282,
    "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
    "sql_sha256": "d7ece02221fecaf2bd1e08ca52ffb5af0a0658f286ec011fca4146d7713068f1",
-   "server_execution_ms": 21.154,
-   "planning_ms": 1.061,
+   "server_execution_ms": 8.073,
+   "planning_ms": 0.694,
    "scans": {
     "seq_scan": [
      "order_items",
@@ -183,11 +183,11 @@
      "node": "Merge Append",
      "relation": null,
      "index": null,
-     "est_rows": 38366,
+     "est_rows": 38332,
      "actual_rows": 1282,
      "loops": 1,
-     "total_cost": 13328.21,
-     "actual_total_ms": 20.942
+     "total_cost": 13266.73,
+     "actual_total_ms": 7.961
     },
     {
      "depth": 1,
@@ -197,19 +197,19 @@
      "est_rows": 1282,
      "actual_rows": 1282,
      "loops": 1,
-     "total_cost": 148.26,
-     "actual_total_ms": 0.564
+     "total_cost": 91.88,
+     "actual_total_ms": 0.198
     },
     {
      "depth": 1,
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 37084,
+     "est_rows": 37050,
      "actual_rows": 0,
      "loops": 1,
-     "total_cost": 12796.28,
-     "actual_total_ms": 20.172
+     "total_cost": 12791.52,
+     "actual_total_ms": 7.692
     },
     {
      "depth": 2,
@@ -219,8 +219,8 @@
      "est_rows": 1,
      "actual_rows": 1,
      "loops": 1,
-     "total_cost": 0.35,
-     "actual_total_ms": 0.068
+     "total_cost": 0.34,
+     "actual_total_ms": 0.019
     },
     {
      "depth": 3,
@@ -230,8 +230,8 @@
      "est_rows": 1,
      "actual_rows": 1,
      "loops": 1,
-     "total_cost": 0.34,
-     "actual_total_ms": 0.062
+     "total_cost": 0.32,
+     "actual_total_ms": 0.015
     },
     {
      "depth": 4,
@@ -241,41 +241,41 @@
      "est_rows": 1282,
      "actual_rows": 1,
      "loops": 1,
-     "total_cost": 82.71,
-     "actual_total_ms": 0.059
+     "total_cost": 58.71,
+     "actual_total_ms": 0.013
     },
     {
      "depth": 2,
      "node": "Sort",
      "relation": null,
      "index": null,
-     "est_rows": 37084,
+     "est_rows": 37050,
      "actual_rows": 0,
      "loops": 1,
-     "total_cost": 11497.98,
-     "actual_total_ms": 20.168
+     "total_cost": 11494.43,
+     "actual_total_ms": 7.69
     },
     {
      "depth": 3,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 37084,
+     "est_rows": 37050,
      "actual_rows": 0,
      "loops": 1,
-     "total_cost": 8590.88,
-     "actual_total_ms": 20.162
+     "total_cost": 8590.23,
+     "actual_total_ms": 7.685
     },
     {
      "depth": 4,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 37084,
+     "est_rows": 37050,
      "actual_rows": 0,
      "loops": 1,
-     "total_cost": 7129.7,
-     "actual_total_ms": 0.152
+     "total_cost": 7129.32,
+     "actual_total_ms": 0.085
     },
     {
      "depth": 5,
@@ -286,29 +286,29 @@
      "actual_rows": 1,
      "loops": 1,
      "total_cost": 3425.5,
-     "actual_total_ms": 0.006
+     "actual_total_ms": 0.004
     },
     {
      "depth": 5,
      "node": "Hash",
      "relation": null,
      "index": null,
-     "est_rows": 32736,
+     "est_rows": 32706,
      "actual_rows": 0,
      "loops": 1,
      "total_cost": 2999.28,
-     "actual_total_ms": 0.106
+     "actual_total_ms": 0.042
     },
     {
      "depth": 6,
      "node": "Bitmap Heap Scan",
      "relation": "orders",
      "index": null,
-     "est_rows": 32736,
+     "est_rows": 32706,
      "actual_rows": 0,
      "loops": 1,
      "total_cost": 2999.28,
-     "actual_total_ms": 0.105
+     "actual_total_ms": 0.042
     },
     {
      "depth": 7,
@@ -319,7 +319,7 @@
      "actual_rows": 4,
      "loops": 1,
      "total_cost": 684.89,
-     "actual_total_ms": 0.085
+     "actual_total_ms": 0.03
     },
     {
      "depth": 4,
@@ -330,7 +330,7 @@
      "actual_rows": 32951,
      "loops": 1,
      "total_cost": 766.51,
-     "actual_total_ms": 19.947
+     "actual_total_ms": 7.529
     },
     {
      "depth": 5,
@@ -341,42 +341,42 @@
      "actual_rows": 32951,
      "loops": 1,
      "total_cost": 766.51,
-     "actual_total_ms": 8.048
+     "actual_total_ms": 3.234
     }
    ]
   },
   "same_result": true,
-  "speedup": 15.67
+  "speedup": 14.71
  },
  "q2_delivery_by_state_month.sql": {
   "before": {
    "elapsed_ms": [
-    132.362,
-    134.091,
-    133.025,
-    132.843,
-    133.068,
-    132.344,
-    134.971,
-    132.091,
-    132.242,
-    133.467,
-    133.381,
-    132.399,
-    136.015,
-    134.695,
-    131.814
+    134.573,
+    137.991,
+    134.153,
+    133.795,
+    133.377,
+    132.081,
+    134.3,
+    132.985,
+    133.97,
+    133.413,
+    133.853,
+    133.782,
+    140.186,
+    134.464,
+    135.265
    ],
-   "median_ms": 133.025,
-   "p95_ms": 136.015,
-   "max_ms": 136.015,
+   "median_ms": 133.97,
+   "p95_ms": 140.186,
+   "max_ms": 140.186,
    "under_budget_median": true,
    "all_runs_under_budget": true,
    "rows": 556,
    "result_sha256": "0fb5ea786a0a323e0fc80dbbdc247143e42b9dee16566aad9dbdab3976c826da",
    "sql_sha256": "01bcc480f50845cf839242041afec5d81aaa26d8abbaea04e9b008a3a801aa2e",
-   "server_execution_ms": 148.865,
-   "planning_ms": 0.441,
+   "server_execution_ms": 149.69,
+   "planning_ms": 0.376,
    "scans": {
     "seq_scan": [
      "orders",
@@ -390,44 +390,44 @@
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 93757,
+     "est_rows": 93333,
      "actual_rows": 556,
      "loops": 1,
-     "total_cost": 20353.73,
-     "actual_total_ms": 147.454
+     "total_cost": 20289.11,
+     "actual_total_ms": 148.403
     },
     {
      "depth": 1,
      "node": "Sort",
      "relation": null,
      "index": null,
-     "est_rows": 93757,
+     "est_rows": 93333,
      "actual_rows": 96470,
      "loops": 1,
-     "total_cost": 15431.49,
-     "actual_total_ms": 125.462
+     "total_cost": 15389.13,
+     "actual_total_ms": 126.288
     },
     {
      "depth": 2,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 93757,
+     "est_rows": 93333,
      "actual_rows": 96470,
      "loops": 1,
-     "total_cost": 7454.34,
-     "actual_total_ms": 80.374
+     "total_cost": 7451.11,
+     "actual_total_ms": 80.795
     },
     {
      "depth": 3,
      "node": "Seq Scan",
      "relation": "orders",
      "index": null,
-     "est_rows": 93757,
+     "est_rows": 93333,
      "actual_rows": 96470,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 15.121
+     "actual_total_ms": 15.307
     },
     {
      "depth": 3,
@@ -438,7 +438,7 @@
      "actual_rows": 99441,
      "loops": 1,
      "total_cost": 2444.41,
-     "actual_total_ms": 25.475
+     "actual_total_ms": 25.365
     },
     {
      "depth": 4,
@@ -449,38 +449,38 @@
      "actual_rows": 99441,
      "loops": 1,
      "total_cost": 2444.41,
-     "actual_total_ms": 11.014
+     "actual_total_ms": 10.93
     }
    ]
   },
   "after": {
    "elapsed_ms": [
-    100.405,
-    101.574,
-    99.715,
-    99.983,
-    99.581,
-    101.142,
-    98.798,
-    101.355,
-    101.149,
-    99.097,
-    101.652,
-    100.668,
-    102.151,
-    98.73,
-    100.532
+    99.256,
+    98.119,
+    97.481,
+    97.033,
+    97.494,
+    99.032,
+    97.371,
+    97.856,
+    98.299,
+    96.953,
+    97.047,
+    100.901,
+    96.785,
+    97.99,
+    97.757
    ],
-   "median_ms": 100.532,
-   "p95_ms": 102.151,
-   "max_ms": 102.151,
+   "median_ms": 97.757,
+   "p95_ms": 100.901,
+   "max_ms": 100.901,
    "under_budget_median": true,
    "all_runs_under_budget": true,
    "rows": 556,
    "result_sha256": "0fb5ea786a0a323e0fc80dbbdc247143e42b9dee16566aad9dbdab3976c826da",
    "sql_sha256": "e65faf804615d360d19b7515de93092037f636b3f90b311f68a20e831f2e758d",
-   "server_execution_ms": 109.715,
-   "planning_ms": 0.515,
+   "server_execution_ms": 110.148,
+   "planning_ms": 0.48,
    "scans": {
     "seq_scan": [
      "orders",
@@ -494,44 +494,44 @@
      "node": "Sort",
      "relation": null,
      "index": null,
-     "est_rows": 93757,
+     "est_rows": 93333,
      "actual_rows": 556,
      "loops": 1,
-     "total_cost": 22228.87,
-     "actual_total_ms": 109.263
+     "total_cost": 22155.77,
+     "actual_total_ms": 109.69
     },
     {
      "depth": 1,
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 93757,
+     "est_rows": 93333,
      "actual_rows": 556,
      "loops": 1,
-     "total_cost": 12376.59,
-     "actual_total_ms": 108.842
+     "total_cost": 12351.09,
+     "actual_total_ms": 109.261
     },
     {
      "depth": 2,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 93757,
+     "est_rows": 93333,
      "actual_rows": 96470,
      "loops": 1,
-     "total_cost": 7454.34,
-     "actual_total_ms": 81.256
+     "total_cost": 7451.11,
+     "actual_total_ms": 81.73
     },
     {
      "depth": 3,
      "node": "Seq Scan",
      "relation": "orders",
      "index": null,
-     "est_rows": 93757,
+     "est_rows": 93333,
      "actual_rows": 96470,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 18.383
+     "actual_total_ms": 17.978
     },
     {
      "depth": 3,
@@ -542,7 +542,7 @@
      "actual_rows": 99441,
      "loops": 1,
      "total_cost": 2444.41,
-     "actual_total_ms": 23.626
+     "actual_total_ms": 23.536
     },
     {
      "depth": 4,
@@ -553,53 +553,53 @@
      "actual_rows": 99441,
      "loops": 1,
      "total_cost": 2444.41,
-     "actual_total_ms": 10.746
+     "actual_total_ms": 10.705
     },
     {
      "depth": 1,
      "node": "CTE Scan",
      "relation": null,
      "index": null,
-     "est_rows": 93757,
+     "est_rows": 93333,
      "actual_rows": 556,
      "loops": 1,
-     "total_cost": 1875.14,
-     "actual_total_ms": 108.959
+     "total_cost": 1866.66,
+     "actual_total_ms": 109.377
     }
    ]
   },
   "same_result": true,
-  "speedup": 1.32
+  "speedup": 1.37
  },
  "q3_delay_and_satisfaction.sql": {
   "before": {
    "elapsed_ms": [
-    190.276,
-    190.327,
-    188.068,
-    189.746,
-    190.237,
-    190.847,
-    188.797,
-    190.033,
-    188.35,
-    189.452,
-    190.0,
-    188.648,
-    188.631,
-    188.249,
-    188.075
+    192.121,
+    192.391,
+    191.009,
+    191.321,
+    192.531,
+    193.715,
+    191.882,
+    191.475,
+    191.559,
+    191.693,
+    192.646,
+    191.061,
+    191.45,
+    191.578,
+    191.903
    ],
-   "median_ms": 189.452,
-   "p95_ms": 190.847,
-   "max_ms": 190.847,
+   "median_ms": 191.693,
+   "p95_ms": 193.715,
+   "max_ms": 193.715,
    "under_budget_median": true,
    "all_runs_under_budget": true,
    "rows": 4,
    "result_sha256": "4081b798251ec41fc72a4ba26fbff689c4893b17d9803aae1254cae7fc641847",
    "sql_sha256": "12b3ac9c2a6e679fd12f0a11935b203a0e945844ec8d39f5785f52781e830c7c",
-   "server_execution_ms": 215.618,
-   "planning_ms": 0.24,
+   "server_execution_ms": 218.187,
+   "planning_ms": 0.236,
    "scans": {
     "seq_scan": [
      "orders",
@@ -613,77 +613,77 @@
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 90479,
+     "est_rows": 89803,
      "actual_rows": 4,
      "loops": 1,
-     "total_cost": 29770.46,
-     "actual_total_ms": 215.152
+     "total_cost": 29686.09,
+     "actual_total_ms": 217.761
     },
     {
      "depth": 1,
      "node": "Sort",
      "relation": null,
      "index": null,
-     "est_rows": 92597,
+     "est_rows": 92350,
      "actual_rows": 95824,
      "loops": 1,
-     "total_cost": 20916.98,
-     "actual_total_ms": 199.806
+     "total_cost": 20892.09,
+     "actual_total_ms": 202.081
     },
     {
      "depth": 2,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 92597,
+     "est_rows": 92350,
      "actual_rows": 95824,
      "loops": 1,
-     "total_cost": 13046.85,
-     "actual_total_ms": 180.759
+     "total_cost": 13044.73,
+     "actual_total_ms": 182.606
     },
     {
      "depth": 3,
      "node": "Seq Scan",
      "relation": "orders",
      "index": null,
-     "est_rows": 93757,
+     "est_rows": 93333,
      "actual_rows": 96470,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 15.587
+     "actual_total_ms": 14.81
     },
     {
      "depth": 3,
      "node": "Hash",
      "relation": null,
      "index": null,
-     "est_rows": 98211,
+     "est_rows": 98394,
      "actual_rows": 98673,
      "loops": 1,
-     "total_cost": 5743.17,
-     "actual_total_ms": 125.049
+     "total_cost": 5747.28,
+     "actual_total_ms": 127.551
     },
     {
      "depth": 4,
      "node": "Subquery Scan",
      "relation": null,
      "index": null,
-     "est_rows": 98211,
+     "est_rows": 98394,
      "actual_rows": 98673,
      "loops": 1,
-     "total_cost": 5743.17,
-     "actual_total_ms": 103.903
+     "total_cost": 5747.28,
+     "actual_total_ms": 105.604
     },
     {
      "depth": 5,
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 98211,
+     "est_rows": 98394,
      "actual_rows": 98673,
      "loops": 1,
-     "total_cost": 4761.06,
-     "actual_total_ms": 97.664
+     "total_cost": 4763.34,
+     "actual_total_ms": 99.092
     },
     {
      "depth": 6,
@@ -694,38 +694,38 @@
      "actual_rows": 99224,
      "loops": 1,
      "total_cost": 2789.24,
-     "actual_total_ms": 5.83
+     "actual_total_ms": 5.885
     }
    ]
   },
   "after": {
    "elapsed_ms": [
-    153.058,
-    153.102,
-    157.17,
-    155.205,
-    179.235,
-    162.312,
-    154.109,
-    155.235,
-    155.295,
-    156.432,
-    154.637,
-    155.427,
-    153.526,
-    154.293,
-    154.492
+    153.949,
+    153.65,
+    154.18,
+    154.971,
+    155.161,
+    154.687,
+    154.341,
+    154.158,
+    155.201,
+    157.3,
+    155.079,
+    155.531,
+    154.685,
+    153.626,
+    154.757
    ],
-   "median_ms": 155.205,
-   "p95_ms": 179.235,
-   "max_ms": 179.235,
+   "median_ms": 154.687,
+   "p95_ms": 157.3,
+   "max_ms": 157.3,
    "under_budget_median": true,
    "all_runs_under_budget": true,
    "rows": 4,
    "result_sha256": "4081b798251ec41fc72a4ba26fbff689c4893b17d9803aae1254cae7fc641847",
    "sql_sha256": "447abe9f45354ba1efef61200e6905015243e293d2d00072bfd61f47113ebaf3",
-   "server_execution_ms": 174.739,
-   "planning_ms": 0.254,
+   "server_execution_ms": 173.127,
+   "planning_ms": 0.26,
    "scans": {
     "seq_scan": [
      "orders"
@@ -740,44 +740,44 @@
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 90479,
+     "est_rows": 89803,
      "actual_rows": 4,
      "loops": 1,
-     "total_cost": 32342.01,
-     "actual_total_ms": 174.675
+     "total_cost": 32251.65,
+     "actual_total_ms": 173.057
     },
     {
      "depth": 1,
      "node": "Sort",
      "relation": null,
      "index": null,
-     "est_rows": 92597,
+     "est_rows": 92350,
      "actual_rows": 95824,
      "loops": 1,
-     "total_cost": 23488.54,
-     "actual_total_ms": 158.848
+     "total_cost": 23457.65,
+     "actual_total_ms": 157.58
     },
     {
      "depth": 2,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 92597,
+     "est_rows": 92350,
      "actual_rows": 95824,
      "loops": 1,
-     "total_cost": 15618.41,
-     "actual_total_ms": 138.92
+     "total_cost": 15610.29,
+     "actual_total_ms": 137.407
     },
     {
      "depth": 3,
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 98211,
+     "est_rows": 98394,
      "actual_rows": 98673,
      "loops": 1,
-     "total_cost": 7376.59,
-     "actual_total_ms": 66.971
+     "total_cost": 7378.88,
+     "actual_total_ms": 66.027
     },
     {
      "depth": 4,
@@ -788,64 +788,64 @@
      "actual_rows": 99224,
      "loops": 1,
      "total_cost": 5404.78,
-     "actual_total_ms": 10.097
+     "actual_total_ms": 9.844
     },
     {
      "depth": 3,
      "node": "Hash",
      "relation": null,
      "index": null,
-     "est_rows": 93757,
+     "est_rows": 93333,
      "actual_rows": 96470,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 31.021
+     "actual_total_ms": 31.17
     },
     {
      "depth": 4,
      "node": "Seq Scan",
      "relation": "orders",
      "index": null,
-     "est_rows": 93757,
+     "est_rows": 93333,
      "actual_rows": 96470,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 15.311
+     "actual_total_ms": 16.252
     }
    ]
   },
   "same_result": true,
-  "speedup": 1.22
+  "speedup": 1.24
  },
  "q4_top_sellers.sql": {
   "before": {
    "elapsed_ms": [
-    405.33,
-    408.16,
-    417.318,
-    408.938,
-    407.324,
-    403.787,
-    408.831,
-    405.26,
-    403.457,
-    408.482,
-    405.051,
-    406.237,
-    403.699,
-    404.746,
-    408.299
+    403.698,
+    404.543,
+    405.897,
+    405.244,
+    407.121,
+    404.107,
+    405.538,
+    403.557,
+    403.696,
+    405.913,
+    403.54,
+    404.57,
+    404.871,
+    404.206,
+    409.453
    ],
-   "median_ms": 406.237,
-   "p95_ms": 417.318,
-   "max_ms": 417.318,
+   "median_ms": 404.57,
+   "p95_ms": 409.453,
+   "max_ms": 409.453,
    "under_budget_median": false,
    "all_runs_under_budget": false,
    "rows": 20,
    "result_sha256": "333ddaceed600eb5add3cbf48e79b83d5b45217f2c747728858eb789a169e967",
    "sql_sha256": "909d99892cf1223f3ae050c76029de4fa978faced95509fed00b50036c9eef81",
-   "server_execution_ms": 451.568,
-   "planning_ms": 0.35,
+   "server_execution_ms": 449.302,
+   "planning_ms": 0.339,
    "scans": {
     "seq_scan": [
      "order_items",
@@ -864,8 +864,8 @@
      "est_rows": 20,
      "actual_rows": 20,
      "loops": 1,
-     "total_cost": 1659861.45,
-     "actual_total_ms": 450.474
+     "total_cost": 1661410.82,
+     "actual_total_ms": 448.329
     },
     {
      "depth": 1,
@@ -875,8 +875,8 @@
      "est_rows": 200,
      "actual_rows": 20,
      "loops": 1,
-     "total_cost": 1659861.9,
-     "actual_total_ms": 450.47
+     "total_cost": 1661411.27,
+     "actual_total_ms": 448.325
     },
     {
      "depth": 2,
@@ -886,52 +886,52 @@
      "est_rows": 200,
      "actual_rows": 3053,
      "loops": 1,
-     "total_cost": 1659856.08,
-     "actual_total_ms": 449.809
+     "total_cost": 1661405.45,
+     "actual_total_ms": 447.671
     },
     {
      "depth": 3,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 54631342,
+     "est_rows": 54682957,
      "actual_rows": 99542,
      "loops": 1,
-     "total_cost": 20912.32,
-     "actual_total_ms": 390.636
+     "total_cost": 20913.24,
+     "actual_total_ms": 390.053
     },
     {
      "depth": 4,
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 111253,
+     "est_rows": 111151,
      "actual_rows": 99542,
      "loops": 1,
-     "total_cost": 12530.76,
-     "actual_total_ms": 220.479
+     "total_cost": 12526.56,
+     "actual_total_ms": 219.209
     },
     {
      "depth": 5,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 111253,
+     "est_rows": 111151,
      "actual_rows": 112101,
      "loops": 1,
-     "total_cost": 9471.3,
-     "actual_total_ms": 125.831
+     "total_cost": 9469.91,
+     "actual_total_ms": 126.7
     },
     {
      "depth": 6,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 111253,
+     "est_rows": 111151,
      "actual_rows": 112101,
      "loops": 1,
-     "total_cost": 8000.83,
-     "actual_total_ms": 89.101
+     "total_cost": 7999.7,
+     "actual_total_ms": 90.094
     },
     {
      "depth": 7,
@@ -942,29 +942,29 @@
      "actual_rows": 112650,
      "loops": 1,
      "total_cost": 3425.5,
-     "actual_total_ms": 6.428
+     "actual_total_ms": 6.325
     },
     {
      "depth": 7,
      "node": "Hash",
      "relation": null,
      "index": null,
-     "est_rows": 98208,
+     "est_rows": 98118,
      "actual_rows": 98207,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 32.067
+     "actual_total_ms": 33.457
     },
     {
      "depth": 8,
      "node": "Seq Scan",
      "relation": "orders",
      "index": null,
-     "est_rows": 98208,
+     "est_rows": 98118,
      "actual_rows": 98207,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 17.105
+     "actual_total_ms": 18.395
     },
     {
      "depth": 6,
@@ -975,7 +975,7 @@
      "actual_rows": 32951,
      "loops": 1,
      "total_cost": 766.51,
-     "actual_total_ms": 7.157
+     "actual_total_ms": 7.181
     },
     {
      "depth": 7,
@@ -986,40 +986,40 @@
      "actual_rows": 32951,
      "loops": 1,
      "total_cost": 766.51,
-     "actual_total_ms": 3.056
+     "actual_total_ms": 3.121
     },
     {
      "depth": 4,
      "node": "Hash",
      "relation": null,
      "index": null,
-     "est_rows": 98211,
+     "est_rows": 98394,
      "actual_rows": 98673,
      "loops": 1,
-     "total_cost": 5743.17,
-     "actual_total_ms": 132.097
+     "total_cost": 5747.28,
+     "actual_total_ms": 133.203
     },
     {
      "depth": 5,
      "node": "Subquery Scan",
      "relation": null,
      "index": null,
-     "est_rows": 98211,
+     "est_rows": 98394,
      "actual_rows": 98673,
      "loops": 1,
-     "total_cost": 5743.17,
-     "actual_total_ms": 110.846
+     "total_cost": 5747.28,
+     "actual_total_ms": 111.763
     },
     {
      "depth": 6,
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 98211,
+     "est_rows": 98394,
      "actual_rows": 98673,
      "loops": 1,
-     "total_cost": 4761.06,
-     "actual_total_ms": 104.532
+     "total_cost": 4763.34,
+     "actual_total_ms": 105.451
     },
     {
      "depth": 7,
@@ -1030,38 +1030,38 @@
      "actual_rows": 99224,
      "loops": 1,
      "total_cost": 2789.24,
-     "actual_total_ms": 5.963
+     "actual_total_ms": 5.968
     }
    ]
   },
   "after": {
    "elapsed_ms": [
-    225.561,
-    212.514,
-    212.444,
-    213.937,
-    214.174,
-    213.939,
-    212.042,
-    213.013,
-    212.123,
-    212.79,
-    214.415,
-    214.335,
-    220.034,
-    213.364,
-    211.798
+    147.467,
+    147.241,
+    147.841,
+    149.237,
+    147.939,
+    147.513,
+    148.863,
+    147.441,
+    147.74,
+    147.853,
+    147.754,
+    147.873,
+    147.915,
+    147.909,
+    148.18
    ],
-   "median_ms": 213.364,
-   "p95_ms": 225.561,
-   "max_ms": 225.561,
-   "under_budget_median": false,
-   "all_runs_under_budget": false,
+   "median_ms": 147.853,
+   "p95_ms": 149.237,
+   "max_ms": 149.237,
+   "under_budget_median": true,
+   "all_runs_under_budget": true,
    "rows": 20,
    "result_sha256": "333ddaceed600eb5add3cbf48e79b83d5b45217f2c747728858eb789a169e967",
-   "sql_sha256": "d545936afc64b644dbe4c5ed7aacad989ac53c9a54e6b88c20ff67fe38fc3a2e",
-   "server_execution_ms": 236.973,
-   "planning_ms": 0.413,
+   "sql_sha256": "d065000c23f2bbed68bb0fdedf362eaa8ae3a198fc0a41022386bbce83a2e6a3",
+   "server_execution_ms": 172.097,
+   "planning_ms": 0.367,
    "scans": {
     "seq_scan": [
      "order_items",
@@ -1076,14 +1076,14 @@
    "plan_nodes": [
     {
      "depth": 0,
-     "node": "Aggregate",
+     "node": "Sort",
      "relation": null,
      "index": null,
      "est_rows": 20,
      "actual_rows": 20,
      "loops": 1,
-     "total_cost": 10614.13,
-     "actual_total_ms": 236.89
+     "total_cost": 17282.07,
+     "actual_total_ms": 171.803
     },
     {
      "depth": 1,
@@ -1093,41 +1093,41 @@
      "est_rows": 20,
      "actual_rows": 20,
      "loops": 1,
-     "total_cost": 5845.53,
-     "actual_total_ms": 57.423
+     "total_cost": 5845.2,
+     "actual_total_ms": 57.579
     },
     {
      "depth": 2,
      "node": "Sort",
      "relation": null,
      "index": null,
-     "est_rows": 2393,
+     "est_rows": 2364,
      "actual_rows": 20,
      "loops": 1,
-     "total_cost": 5851.46,
-     "actual_total_ms": 57.42
+     "total_cost": 5851.06,
+     "actual_total_ms": 57.576
     },
     {
      "depth": 3,
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 2393,
+     "est_rows": 2364,
      "actual_rows": 3053,
      "loops": 1,
-     "total_cost": 5781.8,
-     "actual_total_ms": 56.934
+     "total_cost": 5782.25,
+     "actual_total_ms": 57.091
     },
     {
      "depth": 4,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 111253,
+     "est_rows": 111151,
      "actual_rows": 112101,
      "loops": 1,
-     "total_cost": 4917.49,
-     "actual_total_ms": 27.534
+     "total_cost": 4919.06,
+     "actual_total_ms": 27.766
     },
     {
      "depth": 5,
@@ -1138,98 +1138,65 @@
      "actual_rows": 112650,
      "loops": 1,
      "total_cost": 3425.5,
-     "actual_total_ms": 6.333
+     "actual_total_ms": 6.312
     },
     {
      "depth": 5,
      "node": "Hash",
      "relation": null,
      "index": null,
-     "est_rows": 1233,
+     "est_rows": 1323,
      "actual_rows": 1234,
      "loops": 1,
-     "total_cost": 66.77,
-     "actual_total_ms": 0.258
+     "total_cost": 68.12,
+     "actual_total_ms": 0.248
     },
     {
      "depth": 6,
      "node": "Index Only Scan",
      "relation": "orders",
      "index": "ix_orders_inactive",
-     "est_rows": 1233,
+     "est_rows": 1323,
      "actual_rows": 1234,
      "loops": 1,
-     "total_cost": 66.77,
-     "actual_total_ms": 0.122
+     "total_cost": 68.12,
+     "actual_total_ms": 0.113
     },
     {
      "depth": 1,
-     "node": "Sort",
+     "node": "Unique",
      "relation": null,
      "index": null,
-     "est_rows": 93,
-     "actual_rows": 18908,
+     "est_rows": 953,
+     "actual_rows": 18954,
      "loops": 1,
-     "total_cost": 4765.51,
-     "actual_total_ms": 228.266
+     "total_cost": 3912.42,
+     "actual_total_ms": 29.986
     },
     {
      "depth": 2,
-     "node": "Nested Loop",
+     "node": "Sort",
      "relation": null,
      "index": null,
-     "est_rows": 93,
-     "actual_rows": 18908,
+     "est_rows": 953,
+     "actual_rows": 21587,
      "loops": 1,
-     "total_cost": 4762.24,
-     "actual_total_ms": 220.98
+     "total_cost": 3907.66,
+     "actual_total_ms": 26.891
     },
     {
      "depth": 3,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 93,
-     "actual_rows": 18908,
+     "est_rows": 953,
+     "actual_rows": 21587,
      "loops": 1,
-     "total_cost": 4347.23,
-     "actual_total_ms": 151.378
+     "total_cost": 3858.12,
+     "actual_total_ms": 22.233
     },
     {
      "depth": 4,
-     "node": "Aggregate",
-     "relation": null,
-     "index": null,
-     "est_rows": 929,
-     "actual_rows": 18908,
-     "loops": 1,
-     "total_cost": 4332.87,
-     "actual_total_ms": 90.006
-    },
-    {
-     "depth": 5,
-     "node": "Nested Loop",
-     "relation": null,
-     "index": null,
-     "est_rows": 929,
-     "actual_rows": 21539,
-     "loops": 1,
-     "total_cost": 4314.29,
-     "actual_total_ms": 79.219
-    },
-    {
-     "depth": 6,
-     "node": "Hash Join",
-     "relation": null,
-     "index": null,
-     "est_rows": 941,
-     "actual_rows": 21587,
-     "loops": 1,
-     "total_cost": 3858.0,
-     "actual_total_ms": 24.469
-    },
-    {
-     "depth": 7,
      "node": "Seq Scan",
      "relation": "order_items",
      "index": null,
@@ -1237,10 +1204,10 @@
      "actual_rows": 112650,
      "loops": 1,
      "total_cost": 3425.5,
-     "actual_total_ms": 6.61
+     "actual_total_ms": 6.113
     },
     {
-     "depth": 7,
+     "depth": 4,
      "node": "Hash",
      "relation": null,
      "index": null,
@@ -1251,39 +1218,6 @@
      "actual_total_ms": 0.005
     },
     {
-     "depth": 8,
-     "node": "CTE Scan",
-     "relation": null,
-     "index": null,
-     "est_rows": 20,
-     "actual_rows": 20,
-     "loops": 1,
-     "total_cost": 0.4,
-     "actual_total_ms": 0.002
-    },
-    {
-     "depth": 6,
-     "node": "Index Only Scan",
-     "relation": "orders",
-     "index": "ix_orders_dispatch_cover",
-     "est_rows": 1,
-     "actual_rows": 1,
-     "loops": 21587,
-     "total_cost": 0.48,
-     "actual_total_ms": 0.002
-    },
-    {
-     "depth": 4,
-     "node": "Hash",
-     "relation": null,
-     "index": null,
-     "est_rows": 20,
-     "actual_rows": 20,
-     "loops": 1,
-     "total_cost": 0.4,
-     "actual_total_ms": 57.431
-    },
-    {
      "depth": 5,
      "node": "CTE Scan",
      "relation": null,
@@ -1292,10 +1226,87 @@
      "actual_rows": 20,
      "loops": 1,
      "total_cost": 0.4,
-     "actual_total_ms": 57.425
+     "actual_total_ms": 0.002
+    },
+    {
+     "depth": 1,
+     "node": "Hash Join",
+     "relation": null,
+     "index": null,
+     "est_rows": 20,
+     "actual_rows": 20,
+     "loops": 1,
+     "total_cost": 7523.97,
+     "actual_total_ms": 171.785
+    },
+    {
+     "depth": 2,
+     "node": "Aggregate",
+     "relation": null,
+     "index": null,
+     "est_rows": 200,
+     "actual_rows": 20,
+     "loops": 1,
+     "total_cost": 7520.37,
+     "actual_total_ms": 114.186
     },
     {
      "depth": 3,
+     "node": "Sort",
+     "relation": null,
+     "index": null,
+     "est_rows": 940,
+     "actual_rows": 18908,
+     "loops": 1,
+     "total_cost": 7491.52,
+     "actual_total_ms": 106.73
+    },
+    {
+     "depth": 4,
+     "node": "Nested Loop",
+     "relation": null,
+     "index": null,
+     "est_rows": 940,
+     "actual_rows": 18908,
+     "loops": 1,
+     "total_cost": 7442.75,
+     "actual_total_ms": 101.517
+    },
+    {
+     "depth": 5,
+     "node": "Nested Loop",
+     "relation": null,
+     "index": null,
+     "est_rows": 940,
+     "actual_rows": 18908,
+     "loops": 1,
+     "total_cost": 3248.0,
+     "actual_total_ms": 61.004
+    },
+    {
+     "depth": 6,
+     "node": "CTE Scan",
+     "relation": null,
+     "index": null,
+     "est_rows": 953,
+     "actual_rows": 18954,
+     "loops": 1,
+     "total_cost": 19.06,
+     "actual_total_ms": 31.929
+    },
+    {
+     "depth": 6,
+     "node": "Index Only Scan",
+     "relation": "orders",
+     "index": "ix_orders_dispatch_cover",
+     "est_rows": 1,
+     "actual_rows": 1,
+     "loops": 18954,
+     "total_cost": 3.39,
+     "actual_total_ms": 0.001
+    },
+    {
+     "depth": 5,
      "node": "Aggregate",
      "relation": null,
      "index": null,
@@ -1303,10 +1314,10 @@
      "actual_rows": 1,
      "loops": 18908,
      "total_cost": 4.45,
-     "actual_total_ms": 0.003
+     "actual_total_ms": 0.002
     },
     {
-     "depth": 4,
+     "depth": 6,
      "node": "Index Only Scan",
      "relation": "order_reviews",
      "index": "ix_order_reviews_order_score",
@@ -1314,42 +1325,64 @@
      "actual_rows": 1,
      "loops": 18908,
      "total_cost": 4.44,
-     "actual_total_ms": 0.003
+     "actual_total_ms": 0.001
+    },
+    {
+     "depth": 2,
+     "node": "Hash",
+     "relation": null,
+     "index": null,
+     "est_rows": 20,
+     "actual_rows": 20,
+     "loops": 1,
+     "total_cost": 0.4,
+     "actual_total_ms": 57.586
+    },
+    {
+     "depth": 3,
+     "node": "CTE Scan",
+     "relation": null,
+     "index": null,
+     "est_rows": 20,
+     "actual_rows": 20,
+     "loops": 1,
+     "total_cost": 0.4,
+     "actual_total_ms": 57.58
     }
    ]
   },
   "same_result": true,
-  "speedup": 1.9
+  "speedup": 2.74
  },
  "q5_payment_distribution.sql": {
   "before": {
    "elapsed_ms": [
-    510.372,
-    513.196,
-    510.455,
-    511.067,
-    510.19,
-    508.239,
-    514.14,
-    511.354,
-    512.505,
-    512.175,
-    521.183,
-    513.342,
-    513.346,
-    512.372,
-    512.789
+    417.689,
+    417.633,
+    416.732,
+    419.736,
+    421.992,
+    417.01,
+    418.458,
+    418.88,
+    420.06,
+    417.964,
+    418.624,
+    426.456,
+    422.091,
+    426.049,
+    418.383
    ],
-   "median_ms": 512.372,
-   "p95_ms": 521.183,
-   "max_ms": 521.183,
+   "median_ms": 418.624,
+   "p95_ms": 426.456,
+   "max_ms": 426.456,
    "under_budget_median": false,
    "all_runs_under_budget": false,
    "rows": 27,
    "result_sha256": "d37ffa0db53f5a81f45a8041f09cf325d4c9b3675e59af0a3a2071400997e984",
    "sql_sha256": "8431a89292fa31a0b1fd7ef4cde8b3940048adc7bd9281be289d555a35fe7551",
-   "server_execution_ms": 561.305,
-   "planning_ms": 0.533,
+   "server_execution_ms": 461.955,
+   "planning_ms": 0.262,
    "scans": {
     "seq_scan": [
      "payments",
@@ -1363,22 +1396,22 @@
      "node": "WindowAgg",
      "relation": null,
      "index": null,
-     "est_rows": 10260,
+     "est_rows": 10250,
      "actual_rows": 27,
      "loops": 1,
-     "total_cost": 26330.41,
-     "actual_total_ms": 558.451
+     "total_cost": 26310.67,
+     "actual_total_ms": 459.183
     },
     {
      "depth": 1,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 102598,
+     "est_rows": 102504,
      "actual_rows": 102573,
      "loops": 1,
-     "total_cost": 6772.18,
-     "actual_total_ms": 73.359
+     "total_cost": 6771.06,
+     "actual_total_ms": 72.01
     },
     {
      "depth": 2,
@@ -1389,29 +1422,29 @@
      "actual_rows": 103886,
      "loops": 1,
      "total_cost": 2219.86,
-     "actual_total_ms": 6.114
+     "actual_total_ms": 5.59
     },
     {
      "depth": 2,
      "node": "Hash",
      "relation": null,
      "index": null,
-     "est_rows": 98208,
+     "est_rows": 98118,
      "actual_rows": 98207,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 26.516
+     "actual_total_ms": 25.871
     },
     {
      "depth": 3,
      "node": "Seq Scan",
      "relation": "orders",
      "index": null,
-     "est_rows": 98208,
+     "est_rows": 98118,
      "actual_rows": 98207,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 14.215
+     "actual_total_ms": 14.166
     },
     {
      "depth": 1,
@@ -1421,74 +1454,74 @@
      "est_rows": 200,
      "actual_rows": 98206,
      "loops": 1,
-     "total_cost": 2823.94,
-     "actual_total_ms": 138.655
+     "total_cost": 2821.36,
+     "actual_total_ms": 137.208
     },
     {
      "depth": 2,
      "node": "CTE Scan",
      "relation": null,
      "index": null,
-     "est_rows": 102598,
+     "est_rows": 102504,
      "actual_rows": 102573,
      "loops": 1,
-     "total_cost": 2051.96,
-     "actual_total_ms": 69.094
+     "total_cost": 2050.08,
+     "actual_total_ms": 68.253
     },
     {
      "depth": 1,
      "node": "Nested Loop",
      "relation": null,
      "index": null,
-     "est_rows": 10260,
+     "est_rows": 10250,
      "actual_rows": 27,
      "loops": 1,
-     "total_cost": 16554.73,
-     "actual_total_ms": 558.414
+     "total_cost": 16538.87,
+     "actual_total_ms": 459.149
     },
     {
      "depth": 2,
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 10260,
+     "est_rows": 10250,
      "actual_rows": 27,
      "loops": 1,
-     "total_cost": 16420.46,
-     "actual_total_ms": 530.547
+     "total_cost": 16404.73,
+     "actual_total_ms": 431.315
     },
     {
      "depth": 3,
      "node": "Sort",
      "relation": null,
      "index": null,
-     "est_rows": 102598,
+     "est_rows": 102504,
      "actual_rows": 102573,
      "loops": 1,
-     "total_cost": 14701.94,
-     "actual_total_ms": 507.044
+     "total_cost": 14687.8,
+     "actual_total_ms": 407.507
     },
     {
      "depth": 4,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 102598,
+     "est_rows": 102504,
      "actual_rows": 102573,
      "loops": 1,
-     "total_cost": 5905.89,
-     "actual_total_ms": 245.133
+     "total_cost": 5900.48,
+     "actual_total_ms": 241.749
     },
     {
      "depth": 5,
      "node": "CTE Scan",
      "relation": null,
      "index": null,
-     "est_rows": 102598,
+     "est_rows": 102504,
      "actual_rows": 102573,
      "loops": 1,
-     "total_cost": 2051.96,
-     "actual_total_ms": 32.827
+     "total_cost": 2050.08,
+     "actual_total_ms": 31.974
     },
     {
      "depth": 5,
@@ -1499,7 +1532,7 @@
      "actual_rows": 98206,
      "loops": 1,
      "total_cost": 4.0,
-     "actual_total_ms": 172.417
+     "actual_total_ms": 170.914
     },
     {
      "depth": 6,
@@ -1510,7 +1543,7 @@
      "actual_rows": 98206,
      "loops": 1,
      "total_cost": 4.0,
-     "actual_total_ms": 159.071
+     "actual_total_ms": 157.674
     },
     {
      "depth": 2,
@@ -1521,7 +1554,7 @@
      "actual_rows": 1,
      "loops": 27,
      "total_cost": 6.02,
-     "actual_total_ms": 1.032
+     "actual_total_ms": 1.03
     },
     {
      "depth": 3,
@@ -1532,7 +1565,7 @@
      "actual_rows": 1,
      "loops": 1,
      "total_cost": 6.01,
-     "actual_total_ms": 27.848
+     "actual_total_ms": 27.811
     },
     {
      "depth": 4,
@@ -1543,38 +1576,38 @@
      "actual_rows": 98206,
      "loops": 1,
      "total_cost": 4.0,
-     "actual_total_ms": 5.029
+     "actual_total_ms": 5.01
     }
    ]
   },
   "after": {
    "elapsed_ms": [
-    177.898,
-    176.659,
-    178.159,
-    178.65,
-    177.618,
-    180.87,
-    180.878,
-    175.506,
-    176.094,
-    174.27,
-    174.024,
-    173.02,
-    175.54,
-    174.897,
-    174.534
+    163.879,
+    163.84,
+    164.34,
+    164.224,
+    164.321,
+    163.486,
+    163.889,
+    163.624,
+    164.798,
+    163.798,
+    164.73,
+    162.453,
+    162.088,
+    162.129,
+    163.675
    ],
-   "median_ms": 176.094,
-   "p95_ms": 180.878,
-   "max_ms": 180.878,
+   "median_ms": 163.84,
+   "p95_ms": 164.798,
+   "max_ms": 164.798,
    "under_budget_median": true,
    "all_runs_under_budget": true,
    "rows": 27,
    "result_sha256": "d37ffa0db53f5a81f45a8041f09cf325d4c9b3675e59af0a3a2071400997e984",
    "sql_sha256": "7c02cb64c4b7b8eeb45f9d6953ca3d6f97d0b44cfa323478968ca59de0a184c0",
-   "server_execution_ms": 184.24,
-   "planning_ms": 0.281,
+   "server_execution_ms": 177.691,
+   "planning_ms": 0.606,
    "scans": {
     "seq_scan": [],
     "index_scan": [
@@ -1591,41 +1624,41 @@
      "est_rows": 1,
      "actual_rows": 27,
      "loops": 1,
-     "total_cost": 17776.15,
-     "actual_total_ms": 184.194
+     "total_cost": 17769.6,
+     "actual_total_ms": 177.59
     },
     {
      "depth": 1,
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 106,
+     "est_rows": 111,
      "actual_rows": 28,
      "loops": 1,
-     "total_cost": 17771.34,
-     "actual_total_ms": 184.099
+     "total_cost": 17764.57,
+     "actual_total_ms": 177.488
     },
     {
      "depth": 2,
      "node": "WindowAgg",
      "relation": null,
      "index": null,
-     "est_rows": 102598,
+     "est_rows": 102504,
      "actual_rows": 102573,
      "loops": 1,
-     "total_cost": 11100.09,
-     "actual_total_ms": 128.313
+     "total_cost": 11099.31,
+     "actual_total_ms": 120.201
     },
     {
      "depth": 3,
      "node": "Merge Join",
      "relation": null,
      "index": null,
-     "est_rows": 102598,
+     "est_rows": 102504,
      "actual_rows": 102573,
      "loops": 1,
-     "total_cost": 7509.16,
-     "actual_total_ms": 35.434
+     "total_cost": 7511.67,
+     "actual_total_ms": 26.132
     },
     {
      "depth": 4,
@@ -1636,17 +1669,17 @@
      "actual_rows": 103886,
      "loops": 1,
      "total_cost": 7166.71,
-     "actual_total_ms": 13.981
+     "actual_total_ms": 13.864
     },
     {
      "depth": 4,
      "node": "Index Only Scan",
      "relation": "orders",
      "index": "ix_orders_inactive",
-     "est_rows": 1233,
+     "est_rows": 1323,
      "actual_rows": 1234,
      "loops": 1,
-     "total_cost": 66.77,
+     "total_cost": 68.12,
      "actual_total_ms": 0.123
     },
     {
@@ -1657,8 +1690,8 @@
      "est_rows": 1,
      "actual_rows": 27,
      "loops": 1,
-     "total_cost": 4.79,
-     "actual_total_ms": 184.173
+     "total_cost": 5.01,
+     "actual_total_ms": 177.566
     },
     {
      "depth": 2,
@@ -1668,8 +1701,8 @@
      "est_rows": 1,
      "actual_rows": 27,
      "loops": 1,
-     "total_cost": 2.38,
-     "actual_total_ms": 184.084
+     "total_cost": 2.5,
+     "actual_total_ms": 177.474
     },
     {
      "depth": 2,
@@ -1679,12 +1712,12 @@
      "est_rows": 1,
      "actual_rows": 1,
      "loops": 27,
-     "total_cost": 2.38,
+     "total_cost": 2.5,
      "actual_total_ms": 0.003
     }
    ]
   },
   "same_result": true,
-  "speedup": 2.91
+  "speedup": 2.56
  }
 }

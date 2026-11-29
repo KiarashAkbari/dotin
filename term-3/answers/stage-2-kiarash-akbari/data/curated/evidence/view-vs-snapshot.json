@@ -2,32 +2,32 @@
  "timings": {
   "live_view (sql/baseline/q1 over v_order_item_sales)": {
    "elapsed_ms": [
-    324.343,
-    321.933,
-    321.752,
-    322.462,
-    324.304,
-    331.784,
-    335.518,
-    334.502,
-    331.442,
-    333.825,
-    335.181,
-    333.14,
-    331.363,
-    330.108,
-    329.626
+    276.157,
+    277.882,
+    278.267,
+    278.104,
+    277.298,
+    278.585,
+    277.645,
+    278.302,
+    277.227,
+    276.843,
+    276.319,
+    276.661,
+    279.378,
+    277.544,
+    275.479
    ],
-   "median_ms": 331.363,
-   "p95_ms": 335.518,
-   "max_ms": 335.518,
+   "median_ms": 277.544,
+   "p95_ms": 279.378,
+   "max_ms": 279.378,
    "under_budget_median": false,
    "all_runs_under_budget": false,
    "rows": 1282,
    "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
    "sql_sha256": "993e52e2012ffe919e0d2239aeb11bb3430ff2c7107a9dec5b163c0625161239",
-   "server_execution_ms": 353.419,
-   "planning_ms": 0.732,
+   "server_execution_ms": 301.071,
+   "planning_ms": 0.624,
    "scans": {
     "seq_scan": [
      "order_items",
@@ -42,44 +42,44 @@
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 111253,
+     "est_rows": 111151,
      "actual_rows": 1282,
      "loops": 1,
-     "total_cost": 23524.49,
-     "actual_total_ms": 353.273
+     "total_cost": 23509.48,
+     "actual_total_ms": 300.934
     },
     {
      "depth": 1,
      "node": "Sort",
      "relation": null,
      "index": null,
-     "est_rows": 111253,
+     "est_rows": 111151,
      "actual_rows": 112101,
      "loops": 1,
-     "total_cost": 19630.64,
-     "actual_total_ms": 322.556
+     "total_cost": 19619.19,
+     "actual_total_ms": 270.572
     },
     {
      "depth": 2,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 111253,
+     "est_rows": 111151,
      "actual_rows": 112101,
      "loops": 1,
-     "total_cost": 10027.56,
-     "actual_total_ms": 128.543
+     "total_cost": 10025.66,
+     "actual_total_ms": 124.873
     },
     {
      "depth": 3,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 111253,
+     "est_rows": 111151,
      "actual_rows": 112101,
      "loops": 1,
-     "total_cost": 8000.83,
-     "actual_total_ms": 80.921
+     "total_cost": 7999.7,
+     "actual_total_ms": 78.698
     },
     {
      "depth": 4,
@@ -90,29 +90,29 @@
      "actual_rows": 112650,
      "loops": 1,
      "total_cost": 3425.5,
-     "actual_total_ms": 6.528
+     "actual_total_ms": 6.39
     },
     {
      "depth": 4,
      "node": "Hash",
      "relation": null,
      "index": null,
-     "est_rows": 98208,
+     "est_rows": 98118,
      "actual_rows": 98207,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 29.169
+     "actual_total_ms": 28.876
     },
     {
      "depth": 5,
      "node": "Seq Scan",
      "relation": "orders",
      "index": null,
-     "est_rows": 98208,
+     "est_rows": 98118,
      "actual_rows": 98207,
      "loops": 1,
      "total_cost": 3052.01,
-     "actual_total_ms": 15.92
+     "actual_total_ms": 16.061
     },
     {
      "depth": 3,
@@ -123,7 +123,7 @@
      "actual_rows": 32951,
      "loops": 1,
      "total_cost": 766.51,
-     "actual_total_ms": 7.808
+     "actual_total_ms": 7.48
     },
     {
      "depth": 4,
@@ -134,97 +134,86 @@
      "actual_rows": 32951,
      "loops": 1,
      "total_cost": 766.51,
-     "actual_total_ms": 3.362
+     "actual_total_ms": 3.19
     }
    ]
   },
   "snapshot_table_only": {
    "elapsed_ms": [
-    3.914,
-    3.668,
-    3.682,
-    3.537,
-    3.667,
-    3.924,
-    3.792,
-    4.169,
-    4.648,
-    3.828,
-    3.815,
-    4.27,
-    3.801,
-    3.767,
-    3.247
+    3.053,
+    3.051,
+    3.062,
+    3.103,
+    3.098,
+    3.661,
+    3.126,
+    3.111,
+    3.345,
+    4.256,
+    3.063,
+    3.065,
+    3.378,
+    3.064,
+    3.048
    ],
-   "median_ms": 3.801,
-   "p95_ms": 4.648,
-   "max_ms": 4.648,
+   "median_ms": 3.098,
+   "p95_ms": 4.256,
+   "max_ms": 4.256,
    "under_budget_median": true,
    "all_runs_under_budget": true,
    "rows": 1282,
    "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
    "sql_sha256": "cf3c0932b935ee43673c8457e5740010ead5e3a0f7443bd5a2143e0838797daf",
-   "server_execution_ms": 1.172,
-   "planning_ms": 0.046,
+   "server_execution_ms": 0.53,
+   "planning_ms": 0.057,
    "scans": {
-    "seq_scan": [
-     "monthly_category_snapshot"
-    ],
-    "index_scan": []
+    "seq_scan": [],
+    "index_scan": [
+     "uq_monthly_category_snapshot_grain"
+    ]
    },
    "plan_nodes": [
     {
      "depth": 0,
-     "node": "Sort",
-     "relation": null,
-     "index": null,
-     "est_rows": 1282,
-     "actual_rows": 1282,
-     "loops": 1,
-     "total_cost": 111.2,
-     "actual_total_ms": 1.079
-    },
-    {
-     "depth": 1,
-     "node": "Seq Scan",
+     "node": "Index Scan",
      "relation": "monthly_category_snapshot",
-     "index": null,
+     "index": "uq_monthly_category_snapshot_grain",
      "est_rows": 1282,
      "actual_rows": 1282,
      "loops": 1,
-     "total_cost": 41.82,
-     "actual_total_ms": 0.29
+     "total_cost": 91.88,
+     "actual_total_ms": 0.438
     }
    ]
   },
   "materialized_view mv_q1 (007)": {
    "elapsed_ms": [
-    3.39,
-    3.395,
-    2.726,
-    3.504,
-    4.262,
-    3.438,
-    4.151,
-    3.934,
-    4.216,
-    4.301,
-    4.196,
-    3.494,
-    3.47,
-    4.076,
-    3.399
+    3.374,
+    3.925,
+    3.359,
+    3.387,
+    3.34,
+    3.301,
+    3.307,
+    3.563,
+    3.865,
+    3.368,
+    3.329,
+    3.332,
+    3.344,
+    4.141,
+    3.335
    ],
-   "median_ms": 3.504,
-   "p95_ms": 4.301,
-   "max_ms": 4.301,
+   "median_ms": 3.359,
+   "p95_ms": 4.141,
+   "max_ms": 4.141,
    "under_budget_median": true,
    "all_runs_under_budget": true,
    "rows": 1282,
    "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
    "sql_sha256": "7a58c6b7c2839dbe9c1d5ffe9cf6d26f73277807988f48ec967f792849b56020",
-   "server_execution_ms": 0.877,
-   "planning_ms": 0.069,
+   "server_execution_ms": 0.856,
+   "planning_ms": 0.065,
    "scans": {
     "seq_scan": [
      "mv_q1_monthly_category_sales"
@@ -241,7 +230,7 @@
      "actual_rows": 1282,
      "loops": 1,
      "total_cost": 95.2,
-     "actual_total_ms": 0.783
+     "actual_total_ms": 0.765
     },
     {
      "depth": 1,
@@ -252,38 +241,38 @@
      "actual_rows": 1282,
      "loops": 1,
      "total_cost": 25.82,
-     "actual_total_ms": 0.153
+     "actual_total_ms": 0.149
     }
    ]
   },
   "hybrid (sql/queries/q1, chosen)": {
    "elapsed_ms": [
-    10.73,
-    21.739,
-    21.704,
-    21.598,
-    22.14,
-    21.813,
-    22.031,
-    20.699,
-    22.276,
-    21.574,
-    20.239,
-    12.779,
-    10.574,
-    9.243,
-    9.19
+    20.847,
+    21.325,
+    21.875,
+    21.572,
+    21.175,
+    21.633,
+    21.703,
+    21.247,
+    21.42,
+    21.504,
+    20.259,
+    23.252,
+    20.443,
+    20.132,
+    21.418
    ],
-   "median_ms": 21.574,
-   "p95_ms": 22.276,
-   "max_ms": 22.276,
+   "median_ms": 21.418,
+   "p95_ms": 23.252,
+   "max_ms": 23.252,
    "under_budget_median": true,
    "all_runs_under_budget": true,
    "rows": 1282,
    "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
    "sql_sha256": "d7ece02221fecaf2bd1e08ca52ffb5af0a0658f286ec011fca4146d7713068f1",
-   "server_execution_ms": 8.276,
-   "planning_ms": 0.8,
+   "server_execution_ms": 20.792,
+   "planning_ms": 0.715,
    "scans": {
     "seq_scan": [
      "order_items",
@@ -301,11 +290,11 @@
      "node": "Merge Append",
      "relation": null,
      "index": null,
-     "est_rows": 38366,
+     "est_rows": 38332,
      "actual_rows": 1282,
      "loops": 1,
-     "total_cost": 13328.21,
-     "actual_total_ms": 8.159
+     "total_cost": 13266.73,
+     "actual_total_ms": 20.596
     },
     {
      "depth": 1,
@@ -315,19 +304,19 @@
      "est_rows": 1282,
      "actual_rows": 1282,
      "loops": 1,
-     "total_cost": 148.26,
-     "actual_total_ms": 0.204
+     "total_cost": 91.88,
+     "actual_total_ms": 0.564
     },
     {
      "depth": 1,
      "node": "Aggregate",
      "relation": null,
      "index": null,
-     "est_rows": 37084,
+     "est_rows": 37050,
      "actual_rows": 0,
      "loops": 1,
-     "total_cost": 12796.28,
-     "actual_total_ms": 7.883
+     "total_cost": 12791.52,
+     "actual_total_ms": 19.824
     },
     {
      "depth": 2,
@@ -337,8 +326,8 @@
      "est_rows": 1,
      "actual_rows": 1,
      "loops": 1,
-     "total_cost": 0.35,
-     "actual_total_ms": 0.024
+     "total_cost": 0.34,
+     "actual_total_ms": 0.03
     },
     {
      "depth": 3,
@@ -348,8 +337,8 @@
      "est_rows": 1,
      "actual_rows": 1,
      "loops": 1,
-     "total_cost": 0.34,
-     "actual_total_ms": 0.017
+     "total_cost": 0.32,
+     "actual_total_ms": 0.025
     },
     {
      "depth": 4,
@@ -359,41 +348,41 @@
      "est_rows": 1282,
      "actual_rows": 1,
      "loops": 1,
-     "total_cost": 82.71,
-     "actual_total_ms": 0.015
+     "total_cost": 58.71,
+     "actual_total_ms": 0.023
     },
     {
      "depth": 2,
      "node": "Sort",
      "relation": null,
      "index": null,
-     "est_rows": 37084,
+     "est_rows": 37050,
      "actual_rows": 0,
      "loops": 1,
-     "total_cost": 11497.98,
-     "actual_total_ms": 7.881
+     "total_cost": 11494.43,
+     "actual_total_ms": 19.821
     },
     {
      "depth": 3,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 37084,
+     "est_rows": 37050,
      "actual_rows": 0,
      "loops": 1,
-     "total_cost": 8590.88,
-     "actual_total_ms": 7.875
+     "total_cost": 8590.23,
+     "actual_total_ms": 19.815
     },
     {
      "depth": 4,
      "node": "Hash Join",
      "relation": null,
      "index": null,
-     "est_rows": 37084,
+     "est_rows": 37050,
      "actual_rows": 0,
      "loops": 1,
-     "total_cost": 7129.7,
-     "actual_total_ms": 0.093
+     "total_cost": 7129.32,
+     "actual_total_ms": 0.112
     },
     {
      "depth": 5,
@@ -404,29 +393,29 @@
      "actual_rows": 1,
      "loops": 1,
      "total_cost": 3425.5,
-     "actual_total_ms": 0.005
+     "actual_total_ms": 0.006
     },
     {
      "depth": 5,
      "node": "Hash",
      "relation": null,
      "index": null,
-     "est_rows": 32736,
+     "est_rows": 32706,
      "actual_rows": 0,
      "loops": 1,
      "total_cost": 2999.28,
-     "actual_total_ms": 0.049
+     "actual_total_ms": 0.065
     },
     {
      "depth": 6,
      "node": "Bitmap Heap Scan",
      "relation": "orders",
      "index": null,
-     "est_rows": 32736,
+     "est_rows": 32706,
      "actual_rows": 0,
      "loops": 1,
      "total_cost": 2999.28,
-     "actual_total_ms": 0.048
+     "actual_total_ms": 0.063
     },
     {
      "depth": 7,
@@ -437,7 +426,7 @@
      "actual_rows": 4,
      "loops": 1,
      "total_cost": 684.89,
-     "actual_total_ms": 0.035
+     "actual_total_ms": 0.045
     },
     {
      "depth": 4,
@@ -448,7 +437,7 @@
      "actual_rows": 32951,
      "loops": 1,
      "total_cost": 766.51,
-     "actual_total_ms": 7.721
+     "actual_total_ms": 19.642
     },
     {
      "depth": 5,
@@ -459,7 +448,7 @@
      "actual_rows": 32951,
      "loops": 1,
      "total_cost": 766.51,
-     "actual_total_ms": 3.372
+     "actual_total_ms": 7.928
     }
    ]
   }
@@ -467,7 +456,7 @@
  "space": [
   {
    "relation": "olist.monthly_category_snapshot",
-   "total_bytes": 401408
+   "total_bytes": 237568
   },
   {
    "relation": "olist.mv_q1_monthly_category_sales",
@@ -475,9 +464,9 @@
   }
  ],
  "snapshot_refresh_all_closed_months_ms": [
-  921.5,
-  879.0,
-  873.8
+  695.7,
+  611.7,
+  616.5
  ],
  "refresh_bounds": {
   "first_month": "2016-09-01",
@@ -508,8 +497,8 @@
  "q1_tail_series": [
   {
    "snapshot_through": "2018-09-01",
-   "median_ms": 17.63,
-   "max_ms": 64.547,
+   "median_ms": 18.584,
+   "max_ms": 60.127,
    "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
    "scans": {
     "seq_scan": [
@@ -525,8 +514,8 @@
   },
   {
    "snapshot_through": "2018-08-01",
-   "median_ms": 21.745,
-   "max_ms": 35.012,
+   "median_ms": 21.89,
+   "max_ms": 38.124,
    "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
    "scans": {
     "seq_scan": [
@@ -542,8 +531,8 @@
   },
   {
    "snapshot_through": "2018-06-01",
-   "median_ms": 63.214,
-   "max_ms": 63.951,
+   "median_ms": 57.155,
+   "max_ms": 64.756,
    "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
    "scans": {
     "seq_scan": [
@@ -559,8 +548,8 @@
   },
   {
    "snapshot_through": "2018-03-01",
-   "median_ms": 129.341,
-   "max_ms": 132.382,
+   "median_ms": 113.777,
+   "max_ms": 116.536,
    "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
    "scans": {
     "seq_scan": [
@@ -576,8 +565,8 @@
   },
   {
    "snapshot_through": "2017-12-01",
-   "median_ms": 196.876,
-   "max_ms": 198.161,
+   "median_ms": 171.006,
+   "max_ms": 172.556,
    "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
    "scans": {
     "seq_scan": [
@@ -593,8 +582,8 @@
   },
   {
    "snapshot_through": "empty snapshot",
-   "median_ms": 329.365,
-   "max_ms": 330.939,
+   "median_ms": 283.228,
+   "max_ms": 285.774,
    "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
    "scans": {
     "seq_scan": [
@@ -611,26 +600,26 @@
  ],
  "baseline_q1_with_indexes": {
   "elapsed_ms": [
-   327.302,
-   331.673,
-   326.136,
-   337.053,
-   323.543,
-   322.627,
-   325.81,
-   323.577,
-   321.919
+   277.26,
+   280.831,
+   282.596,
+   281.108,
+   278.505,
+   276.865,
+   274.183,
+   277.626,
+   278.824
   ],
-  "median_ms": 325.81,
-  "p95_ms": 337.053,
-  "max_ms": 337.053,
+  "median_ms": 278.505,
+  "p95_ms": 282.596,
+  "max_ms": 282.596,
   "under_budget_median": false,
   "all_runs_under_budget": false,
   "rows": 1282,
   "result_sha256": "b229b266de00f7211138d19e9398b44e811e225b1699c6445018c6b82279bd73",
   "sql_sha256": "993e52e2012ffe919e0d2239aeb11bb3430ff2c7107a9dec5b163c0625161239",
-  "server_execution_ms": 345.922,
-  "planning_ms": 0.749,
+  "server_execution_ms": 300.353,
+  "planning_ms": 0.597,
   "scans": {
    "seq_scan": [
     "order_items",
