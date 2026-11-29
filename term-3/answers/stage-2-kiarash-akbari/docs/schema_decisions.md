@@ -35,7 +35,7 @@
 ### Collation of identifier columns (2026-11-29)
 
 - تصمیم: دوازده ستون شناسهٔ `VARCHAR(32)` (`customer_id`، `customer_unique_id`، `seller_id`، `product_id`، `order_id`، `review_id` در همهٔ جدول‌ها) با `COLLATE "C"` تعریف می‌شوند.
-- دلیل: این شناسه‌ها رشتهٔ hex بی‌معنا هستند و ترتیب زبانی برایشان معنا ندارد. با collation محلی (مثل `en_US.UTF-8` یا ICU)، هر مقایسه در B-tree، Merge Join و Sort از کتابخانهٔ collation می‌گذرد. در سندباکس، دیتابیسی با collation پیش‌فرض ICU `en-US` میانهٔ Q4 را از 163.1 به 194.8ms رساند (`docs/evidence/q4-tuning-sandbox-2026-11-29.json`).
+- دلیل: این شناسه‌ها رشتهٔ hex بی‌معنا هستند و ترتیب زبانی برایشان معنا ندارد. با collation محلی (مثل `en_US.UTF-8` یا ICU)، هر مقایسه در B-tree، Merge Join و Sort از کتابخانهٔ collation می‌گذرد. در سندباکس، دیتابیسی با collation پیش‌فرض ICU `en-US` میانهٔ Q4 را از 163.1 به 194.8ms رساند (`docs/evidence/q4-tuning-sandbox-2026-11-29.json`). دیتابیس ThinkPadِ دانشجو libc `en_US.UTF-8` (provider `c`) است و پس از این تغییر و بازنویسی Q4، میانهٔ Q4 آنجا از 210.9 به 147.1ms رسید (`benchmark-final.json`، کامیت `4819f8f`). این با توضیح collation سازگار است ولی آن را ثابت نمی‌کند، چون دو تغییر با هم اعمال شدند و روی ThinkPad دیتابیس `C` اندازه‌گیری نشد.
 - چرا نتیجه عوض نمی‌شود: CHECKهای `^[0-9a-f]{32}$` فقط رقم و حرف کوچک a تا f هم‌طول را می‌پذیرند و ترتیب آن‌ها در `C` و collationهای محلی یکی است؛ تساوی در collationهای deterministic همیشه بایتی است.
 - بها: تغییر 001 فقط با `load-database --reset` اعمال می‌شود، چون ledger مهاجرت checksum متفاوت را رد می‌کند و viewها اجازهٔ `ALTER COLUMN` نمی‌دهند.
 
