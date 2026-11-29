@@ -8,8 +8,8 @@ CREATE SCHEMA IF NOT EXISTS olist;
 -- Customer identifiers are 32-character hexadecimal strings in the source.
 -- CHAR(32) makes the width explicit; the CHECK rejects malformed IDs.
 CREATE TABLE olist.customers (
-    customer_id              VARCHAR(32) NOT NULL,
-    customer_unique_id       VARCHAR(32) NOT NULL,
+    customer_id              VARCHAR(32) COLLATE "C" NOT NULL,
+    customer_unique_id       VARCHAR(32) COLLATE "C" NOT NULL,
     customer_zip_code_prefix VARCHAR(8)  NOT NULL,
     customer_city            TEXT        NOT NULL,
     customer_state           CHAR(2)     NOT NULL,
@@ -20,7 +20,7 @@ CREATE TABLE olist.customers (
 );
 
 CREATE TABLE olist.sellers (
-    seller_id              VARCHAR(32) NOT NULL,
+    seller_id              VARCHAR(32) COLLATE "C" NOT NULL,
     seller_zip_code_prefix VARCHAR(8)  NOT NULL,
     seller_city            TEXT        NOT NULL,
     seller_state           CHAR(2)     NOT NULL,
@@ -39,7 +39,7 @@ CREATE TABLE olist.product_category_name_translation (
 -- table: 13 products use 2 category names that have no translation row.
 -- The loader must map the source typos *_lenght to *_length.
 CREATE TABLE olist.products (
-    product_id                 VARCHAR(32) NOT NULL,
+    product_id                 VARCHAR(32) COLLATE "C" NOT NULL,
     product_category_name      TEXT,
     product_name_length        INTEGER,
     product_description_length INTEGER,
@@ -64,8 +64,8 @@ CREATE TABLE olist.products (
 -- TIMESTAMP WITHOUT TIME ZONE is used because the source provides no
 -- timezone information; assigning one would be an unsupported assumption.
 CREATE TABLE olist.orders (
-    order_id                      VARCHAR(32) NOT NULL,
-    customer_id                   VARCHAR(32) NOT NULL,
+    order_id                      VARCHAR(32) COLLATE "C" NOT NULL,
+    customer_id                   VARCHAR(32) COLLATE "C" NOT NULL,
     order_status                  TEXT        NOT NULL,
     order_purchase_timestamp      TIMESTAMP   NOT NULL,
     order_approved_at             TIMESTAMP,
@@ -82,10 +82,10 @@ CREATE TABLE olist.orders (
 -- NUMERIC(10,2) is used for monetary values to avoid binary floating-point
 -- drift in SUM and AVG calculations.
 CREATE TABLE olist.order_items (
-    order_id            VARCHAR(32)   NOT NULL,
+    order_id            VARCHAR(32)   COLLATE "C" NOT NULL,
     order_item_id       INTEGER       NOT NULL,
-    product_id          VARCHAR(32)   NOT NULL,
-    seller_id           VARCHAR(32)   NOT NULL,
+    product_id          VARCHAR(32)   COLLATE "C" NOT NULL,
+    seller_id           VARCHAR(32)   COLLATE "C" NOT NULL,
     shipping_limit_date TIMESTAMP     NOT NULL,
     price               NUMERIC(10,2) NOT NULL,
     freight_value       NUMERIC(10,2) NOT NULL,
@@ -110,7 +110,7 @@ CREATE TABLE olist.order_items (
 -- Zero-value and zero-installment payment rows exist in the source and are
 -- retained; therefore the constraints use >= 0 rather than > 0.
 CREATE TABLE olist.payments (
-    order_id             VARCHAR(32)   NOT NULL,
+    order_id             VARCHAR(32)   COLLATE "C" NOT NULL,
     payment_sequential   INTEGER       NOT NULL,
     payment_type         TEXT          NOT NULL,
     payment_installments INTEGER       NOT NULL,
@@ -128,8 +128,8 @@ CREATE TABLE olist.payments (
 -- review_id alone is not unique: 789 review IDs are reused across different
 -- orders. The pair (review_id, order_id) was verified unique on 99,224 rows.
 CREATE TABLE olist.order_reviews (
-    review_id               VARCHAR(32) NOT NULL,
-    order_id                VARCHAR(32) NOT NULL,
+    review_id               VARCHAR(32) COLLATE "C" NOT NULL,
+    order_id                VARCHAR(32) COLLATE "C" NOT NULL,
     review_score            SMALLINT    NOT NULL,
     review_comment_title    TEXT,
     review_comment_message  TEXT,

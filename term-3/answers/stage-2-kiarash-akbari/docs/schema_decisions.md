@@ -32,6 +32,13 @@
 - Evidence: 17,972 ZIP prefixes have multiple rows; 8,556 have multiple city labels; 8 have multiple state labels.
 - Trade-off: customer and seller geolocation resolution requires an explicit selection policy.
 
+### Collation of identifier columns (2026-11-29)
+
+- تصمیم: دوازده ستون شناسهٔ `VARCHAR(32)` (`customer_id`، `customer_unique_id`، `seller_id`، `product_id`، `order_id`، `review_id` در همهٔ جدول‌ها) با `COLLATE "C"` تعریف می‌شوند.
+- دلیل: این شناسه‌ها رشتهٔ hex بی‌معنا هستند و ترتیب زبانی برایشان معنا ندارد. با collation محلی (مثل `en_US.UTF-8` یا ICU)، هر مقایسه در B-tree، Merge Join و Sort از کتابخانهٔ collation می‌گذرد. در سندباکس، دیتابیسی با collation پیش‌فرض ICU `en-US` میانهٔ Q4 را از 163.1 به 194.8ms رساند (`docs/evidence/q4-tuning-sandbox-2026-11-29.json`).
+- چرا نتیجه عوض نمی‌شود: CHECKهای `^[0-9a-f]{32}$` فقط رقم و حرف کوچک a تا f هم‌طول را می‌پذیرند و ترتیب آن‌ها در `C` و collationهای محلی یکی است؛ تساوی در collationهای deterministic همیشه بایتی است.
+- بها: تغییر 001 فقط با `load-database --reset` اعمال می‌شود، چون ledger مهاجرت checksum متفاوت را رد می‌کند و viewها اجازهٔ `ALTER COLUMN` نمی‌دهند.
+
 ### Record disposition
 
 - Records are not silently deleted.
