@@ -1,5 +1,5 @@
 {
- "elapsed_seconds": 136.2,
+ "elapsed_seconds": 159.8,
  "leftover_sessions": [],
  "seed": 42,
  "repeats": 15,
@@ -7,9 +7,9 @@
  "snapshot": {
   "first_month": "2016-09-01",
   "last_closed_month": "2018-09-01",
-  "refresh_ms": 890.4,
+  "refresh_ms": 905.8,
   "snapshot_rows": 1282,
   "last_month": "2018-09-01",
-  "refreshed_at": "2026-11-25 09:52:03.678303+00:00"
+  "refreshed_at": "2026-11-29 21:58:40.229377+03:30"
  }
 }
