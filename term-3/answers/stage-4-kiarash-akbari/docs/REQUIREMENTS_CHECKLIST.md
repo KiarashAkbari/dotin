@@ -247,8 +247,12 @@
 - **۱۳.۵** · انجام‌شده — Function داخل `SELECT`. شاهد: `sql/004_as_of_functions.sql`.
 - **۱۳.۶** · انجام‌شده — SQLAlchemy/psycopg امن (پارامتری، بدون connection بازمانده). شاهد: `src/capstone/features.py`،
   `src/capstone/errors.py` (رمز در هیچ پیام خطایی نیست).
-- **۱۳.۷** · نامشخص — Procedure پارامتردار و idempotent. این مرحله Procedure ندارد؛ کارِ معادل با Function
-  (`capstone.refresh_external_municipio`، `capstone.upsert_external_municipio` در `sql/005_external_signal.sql`) انجام می‌شود.
+- **۱۳.۷** · انجام‌شده (در مرحلهٔ ۲؛ مرحلهٔ ۴ با Function) — Procedure پارامتردار و idempotent (`02 §۷`). `04 §معماری` «View یا
+  Procedure» می‌گوید و Procedureِ تازه نمی‌خواهد. Procedureها: `olist.refresh_monthly_category_snapshot` و `…_range` در
+  `../stage-2-kiarash-akbari/sql/003_functions_and_snapshots.sql` و `004_performance_indexes.sql`، با تستِ idempotency در
+  `../stage-2-kiarash-akbari/tests/test_postgres_integration.py`؛ گامِ `load-database` آن‌ها را در دیتابیسِ زنجیره هم می‌سازد (`pg_proc`
+  سندباکس، ۲۰۲۶-۱۱-۲۹). چرا مرحلهٔ ۴ Function است (`refresh_external_municipio` تعداد برمی‌گرداند و درونِ تراکنشِ فراخوان می‌ماند؛
+  توابعِ as-of در `SELECT` خوانده می‌شوند): `decisions.md` §۴۵.
 - **۱۳.۸** · انجام‌شده — مرز نشت‌ناپذیر آموزش/ارزیابی. شاهد: `capstone.system.time_split`، `tests/test_capstone_system.py`.
 - **۱۳.۹** · انجام‌شده (با فرضِ صریح) — معیار هزینه‌محور (`03 §۶`). `04` قیمتی نمی‌دهد و تصمیم را با سهمیه می‌گیرد؛ پس هزینه
   به ازای ۱۰۰۰ سفارش با دو قیمتِ نمادین گزارش شد: تماس × `C_contact` + ازدست‌رفته × `C_miss`. در ۱۰٪: ۱۰۰ تماس، ۲۴٫۱ شکار، ۸۳٫۹

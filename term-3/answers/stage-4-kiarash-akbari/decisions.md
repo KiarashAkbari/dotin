@@ -1556,6 +1556,36 @@ recall@10% 0.22287677957781052 و AUC 0.6030119703533015، همانِ سندبا
 - **شاهد:** `docs/evidence/cost-per-1000.txt` (`.json`)، `scripts/cost_per_thousand.py`؛ `tests/test_cost_per_thousand.py` (شاهدِ
   ثبت‌شده باید همان چیزی باشد که اسکریپت از `model-run.json` می‌سازد).
 
+## §۴۵ — Function یا Procedure در لایهٔ ویژگیِ مرحلهٔ ۴
+
+- **زمینه:** بند ۱۳.۷ چک‌لیست «Procedure پارامتردار و idempotent» را از `02 §۷` آورده است. `02 §۷` یک Stored Procedure
+  برای snapshotِ ماهانه، یک Function قابل‌استفاده در `SELECT`، و توضیحِ تفاوتِ این دو با ارجاع به کدِ خود می‌خواهد. `04 §معماری`
+  لایهٔ تولید ویژگی را «View / Procedure مرحلهٔ ۲» می‌نامد و بند ۲ آن «از طریق View یا Procedure» است؛ یعنی `04` در این مرحله
+  Procedureِ تازه نمی‌خواهد.
+- **گزینه‌ها:** (الف) یک Procedureِ تازه در `sql/007` فقط برای تیک‌خوردنِ بند — رد شد: کاری در زنجیره نیست که به آن نیاز داشته
+  باشد، و کدی که فقط برای چک‌لیست هست، یک مسیرِ دومِ نوشتن در دیتابیس است. (ب) تبدیلِ `capstone.refresh_external_municipio`
+  به Procedure — رد شد (دلیل پایین). (پ) ویژگی‌ها با View و توابعِ as-of، و Procedureِ مرحلهٔ ۲ همان‌جا که `02` خواسته.
+- **تصمیم:** (پ). با شاهد از همین کد:
+  - `capstone.upsert_external_municipio` در `sql/005_external_signal.sql` با `SELECT capstone.upsert_external_municipio(...)` از
+    `src/capstone/external.py` (تابعِ `load`) یک بار برای هر ردیف، **درونِ تراکنشِ همان connection** صدا زده می‌شود؛ اگر ردیفی
+    خطا بدهد کلِ بار با هم برمی‌گردد. Procedure باید با `CALL` بیاید و در `SELECT` نمی‌نشیند؛ این‌جا چیزی به دست نمی‌آمد.
+  - `capstone.refresh_external_municipio(p_source)` تعدادِ ردیف‌های حذف‌شده را `RETURNS bigint` برمی‌گرداند و پیام‌های
+    `external.py` و `features.py` همان را به کاربر نام می‌برند. Procedure مقدارِ برگشتی ندارد (فقط پارامترِ `INOUT`) و تنها
+    مزیتش — `COMMIT` در میانهٔ کار — همان چیزی است که این حذف نباید داشته باشد: حذف و بارِ دوباره باید با هم commit شوند.
+  - توابعِ as-of در `sql/004_as_of_functions.sql` (`customer_order_volume_before` و دیگران) باید در `SELECT` و در تست‌ها کنارِ
+    ستونِ View خوانده شوند؛ این فقط از Function برمی‌آید.
+  - Procedureِ `02` هست و در همین دیتابیس هم هست: `olist.refresh_monthly_category_snapshot(requested_month)` و
+    `olist.refresh_monthly_category_snapshot_range(...)` در `../stage-2-kiarash-akbari/sql/003_functions_and_snapshots.sql` و
+    `004_performance_indexes.sql`، با idempotency در `../stage-2-kiarash-akbari/tests/test_postgres_integration.py`
+    (`test_procedure_idempotency`، `test_range_procedure_is_idempotent_and_validates_its_bounds`) و توضیحِ تفاوت در
+    `../stage-2-kiarash-akbari/report.md` §۹. گامِ `load-database` زنجیره همان پوشهٔ SQLِ مرحلهٔ ۲ را اعمال می‌کند؛ روی
+    دیتابیسِ تازهٔ سندباکس (۲۰۲۶-۱۱-۲۹، `chain-run-log.sandbox-2026-11-29.txt`) `pg_proc` هر دو را با `prokind = 'p'` در
+    `olist` نشان داد و هر نُه شیءِ `capstone` را با `prokind = 'f'`.
+- **عوارض:** مرحلهٔ ۴ خودش Procedure ندارد؛ خواننده‌ای که فقط این پوشه را می‌بیند باید برای Procedure به مرحلهٔ ۲ برود. اگر روزی
+  بارگذاریِ بیرونی آن‌قدر بزرگ شود که باید تکه‌تکه commit شود، همان روز Procedure (با `COMMIT` درونی) انتخابِ درست است.
+- **شاهد:** `sql/004_as_of_functions.sql`، `sql/005_external_signal.sql`، `src/capstone/external.py`؛ Procedureها و تست‌هایشان
+  در `../stage-2-kiarash-akbari/` (بالا)؛ وجودشان در دیتابیسِ زنجیره: کوئریِ `pg_proc` روی سندباکس، ۲۰۲۶-۱۱-۲۹.
+
 ## چیزی که این فایل ثابت نمی‌کند
 
 همهٔ عددهای بالا روی ماشینِ سندباکس و دادهٔ عمومیِ Olist گرفته شده‌اند — به‌استثنایِ «سنجش روی ماشینِ دانشجو» در §۴۲
