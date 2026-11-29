@@ -512,7 +512,7 @@ class ControlTests(unittest.TestCase):
         self.assertIn("599.8", text)
         self.assertIn("6 of 9 repeats under", text)
         self.assertNotIn("already meets the ceiling", text)
-        self.assertIn("The line is unresolved", text)
+        self.assertIn("the untuned state alone cannot settle the line", text)
         tight = self.script.verdict([460.0, 470.0], 500.0)
         self.assertIn("context, not a fix", self.script.describe(tight, tight))
 
@@ -928,7 +928,7 @@ class ControlTests(unittest.TestCase):
             "21.7 ms that `ANALYZE + SET max_parallel_workers_per_gather=2` appears to recover is 100% "
             "ordering (0.0 ms left for the condition)",
             "2/9 of the untuned state and 0/9 of the state under test met the ceiling",
-            "this run says neither `meets` nor `breaches`",
+            "the untuned state alone says neither `meets` nor `breaches`",
         ):
             self.assertIn(expected, setting, msg=expected[:48])
         self.assertIn("query finding: ANALYZE moves the fastest repeat from 471.9 ms to 564.1 ms", analyze)
@@ -1056,7 +1056,7 @@ class ControlTests(unittest.TestCase):
         self.assertIn("6/15 of the untuned repeats and 15/15 of these ones met the ceiling", setting)
         self.assertIn("both sides met it, so this pair measured the width of a band", setting)
         self.assertIn("the control arm says there is nothing here to credit", setting)
-        self.assertNotIn("The line is unresolved", setting, msg="that sentence belongs to the other pair")
+        self.assertNotIn("the untuned state alone cannot settle the line", setting, msg="that sentence belongs to the other pair")
         code, note = self.script.exit_note(before, after, "noise", control, tuned)
         self.assertEqual(code, 0)
         self.assertIn("note: the tuned state and the control met 500 ms outside its own interval", note)
@@ -1091,14 +1091,14 @@ class ControlTests(unittest.TestCase):
         )
         self.assertTrue(text.startswith("noise: the 22.3 ms between the two states"), msg=text[:60])
         self.assertIn("and the control arm says 73% of the gap is ordering: 6.0 ms is what is left", text)
-        self.assertNotIn("The line is unresolved", text)
+        self.assertNotIn("the untuned state alone cannot settle the line", text)
         unpriced = self.script.describe(
             before,
             after,
             plans_changed=False,
             gap=self.script.gap_pair(before, after, first_name="x", second_name="y"),
         )
-        self.assertIn("The line is unresolved", unpriced, msg="no arm: the straddle branch owns this pair")
+        self.assertIn("the untuned state alone cannot settle the line", unpriced, msg="no arm: the straddle branch owns this pair")
 
     def test_the_gain_split_line_states_its_own_bound(self) -> None:
         """A priced gap smaller than the spread of the arms is not a price, and must not read like one.
@@ -1172,6 +1172,92 @@ class ControlTests(unittest.TestCase):
         self.assertEqual(tuned.name, "ceiling-feature-analysis.tuned-411fdc.txt")
         self.assertEqual(script.witness_path(tuned, settings), tuned, msg="rewriting its own file is fine")
         self.assertEqual(script.witness_path(base, {}), base, msg="an untuned run keeps the old name")
+
+
+class OneVerdictTests(unittest.TestCase):
+    """A run prints one verdict on the line, and it is the closing note's.
+
+    His 30-repeat run on the ThinkPad printed three: the statistics line read the 500 ms line one way,
+    the untuned state's `noise:` sentence called the whole line unresolved, and the closing note said the
+    ceiling was met. Only the note decides; every other line speaks for its own state.
+    """
+
+    def setUp(self) -> None:
+        self.script = load_script()
+        self.source = SCRIPT.read_text(encoding="utf-8")
+
+    def mixed(self) -> tuple[dict, dict]:
+        v = self.script.verdict
+        # untuned: 17/30 under 500 ms, worst 727 -- the ceiling inside its own interval
+        before = v([455.0 + i for i in range(17)] + [520.0 + 10 * i for i in range(12)] + [727.0], 500)
+        # ANALYZE: 30/30 under, worst 487.5, spread 90.2 -- the ceiling outside it
+        after = v([397.3] + [430.0 + i for i in range(28)] + [487.5], 500)
+        for state in (before, after):
+            state["trend_ms"] = self.script.trend_ms(state)
+            state["straddles_ceiling"] = self.script.straddles_ceiling(state)
+        return before, after
+
+    def witness(self, before: dict, after: dict) -> tuple[int, str]:
+        drift = {"estimated_rows": 99226, "actual_rows": 99281, "pct": 0.06}
+        gap = self.script.gap_pair(
+            before, after, first_name="the untuned state", second_name="the ANALYZE state"
+        )
+        code, note = self.script.exit_note(before, after, "not measured", None, None)
+        lines = [
+            self.script.state_line("before ANALYZE", before),
+            self.script.state_line("after  ANALYZE", after),
+            self.script.stats_line(drift, False, 500.0),
+            self.script.describe(before, after, plans_changed=False, gap=gap),
+            *self.script.bounds_lines(gap, None),
+            note,
+        ]
+        return code, "\n".join(lines)
+
+    def test_the_mixed_case_prints_exactly_one_global_verdict(self) -> None:
+        before, after = self.mixed()
+        self.assertEqual((before["below_ceiling"], before["worst_ms"]), (17, 727.0))
+        self.assertTrue(before["straddles_ceiling"])
+        self.assertEqual((after["below_ceiling"], after["worst_ms"], after["spread_ms"]), (30, 487.5, 90.2))
+        self.assertFalse(after["straddles_ceiling"])
+        code, text = self.witness(before, after)
+        self.assertEqual(code, 0, msg="exit codes are unchanged by the wording")
+        self.assertEqual(text.count("on this machine at this repeat count"), 1, msg=text)
+        self.assertEqual(text.count("the ceiling is met"), 1, msg=text)
+        self.assertNotIn("unresolved", text)
+        self.assertNotIn("this run says neither", text)
+        self.assertIn("the untuned state alone cannot settle the line at this repeat count", text)
+        self.assertIn("headroom under the 500 ms line has to come from the query", text)
+        note = text.splitlines()[-1]
+        self.assertTrue(note.startswith("note: the ANALYZE state met 500 ms outside its own interval"), note)
+        self.assertIn(
+            "the ceiling is met on this machine at this repeat count, in the ANALYZE state only; "
+            "the untuned state crossed 500 ms on 13 of 30 of its own repeats",
+            note,
+        )
+
+    def test_a_clean_pass_names_no_crossing(self) -> None:
+        v = self.script.verdict
+        tight = v([452.561, 452.16, 454.608, 454.153, 452.394], 500)
+        code, note = self.script.exit_note(tight, tight, "not measured", None, None)
+        self.assertEqual(code, 0)
+        self.assertNotIn("crossed", note)
+        self.assertNotIn(" only;", note)
+
+    def test_the_red_exit_is_the_only_unresolved_line(self) -> None:
+        before, _ = self.mixed()
+        failing = self.script.verdict([600.0, 610.0, 605.0], 500)
+        for state in (failing,):
+            state["trend_ms"] = self.script.trend_ms(state)
+            state["straddles_ceiling"] = self.script.straddles_ceiling(state)
+        code, text = self.witness(before, failing)
+        self.assertEqual(code, 1)
+        self.assertEqual(text.count("on this machine at this repeat count"), 1, msg=text)
+        self.assertTrue(text.splitlines()[-1].startswith("red: "))
+
+    def test_banned_wording_is_gone_from_the_script(self) -> None:
+        # spelled in two halves so a project-wide grep for the banned phrase finds nothing here either
+        self.assertNotIn("met-" + "but-thin", self.source)
+        self.assertNotIn("but-" + "thin", self.source)
 
 
 class RunTagTests(unittest.TestCase):

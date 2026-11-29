@@ -556,8 +556,9 @@ def stats_line(drift: dict | None, moved_analyze: bool, ceiling_ms: float) -> st
         f"  statistics already current: the *untuned* plan estimates {drift['estimated_rows']:,} rows "
         f"against {drift['actual_rows']:,} it actually returned ({drift['pct']:.2f}% off), so there was no "
         "stale estimate for this `ANALYZE` to correct -- `ANALYZE` earns credit only on a frame rebuilt "
-        "without it, and repeating this command on this database cannot change that. Read the "
-        f"{ceiling_ms:.0f} ms line as met-but-thin, and buy headroom in the query, not in the statistics"
+        "without it, and repeating this command on this database cannot change that. Statistics were "
+        f"already current; headroom under the {ceiling_ms:.0f} ms line has to come from the query, not "
+        "from the statistics"
     )
 
 
@@ -827,12 +828,20 @@ def exit_note(
     when it disagrees -- which is also why a green exit now carries a `note:` line instead of silence: the
     pass is real, and "by the setting" is not.
     """
-    states = [state for state in (before, after, tuned, control) if state is not None]
-    met = [
-        name
+    named = [
+        (name, state)
         for name, state in zip(("the untuned state", "the ANALYZE state", "the tuned state", "the control"),
                                (before, after, tuned, control))
-        if state is not None and state["passes"] and not straddles_ceiling(state)
+        if state is not None
+    ]
+    met = [name for name, state in named if state["passes"] and not straddles_ceiling(state)]
+    # the closing note is the run's one verdict, so a state that met the line cannot hide another state
+    # whose own repeats crossed it: "met" is said once, scoped to who met it, with the crossings beside it
+    crossed = [
+        f"{name} crossed {state['ceiling_ms']:.0f} ms on {len(state['runs_ms']) - state['below_ceiling']} "
+        f"of {len(state['runs_ms'])} of its own repeats"
+        for name, state in named
+        if name not in met and state["below_ceiling"] < len(state["runs_ms"])
     ]
     if met or kind_setting in ("credited", "conditional"):
         # read as a sentence, not as a list dump: "the tuned state, the control met" is a comma splice in
@@ -844,7 +853,9 @@ def exit_note(
             ""
             if not met  # granted on attribution alone: there is no interval to name, so nothing to say
             else f"note: {who} met {before['ceiling_ms']:.0f} ms outside its own interval, so "
-            "the ceiling is met on this machine at this repeat count -- but the attribution above is what "
+            "the ceiling is met on this machine at this repeat count"
+            + (f", in {who} only; " + "; ".join(crossed) if crossed else "")
+            + " -- but the attribution above is what "
             "`report.md` copies, and `noise` or `ordering` there means this is not a fix *by the setting*"
         )
         return 0, note
@@ -968,9 +979,8 @@ def describe(
         return (
             f"noise: the untuned state both met and missed {before['ceiling_ms']:.0f} ms -- best "
             f"{before['best_ms']:.1f}, worst {before['worst_ms']:.1f}, {before['below_ceiling']} of "
-            f"{len(before['runs_ms'])} repeats under -- so the ceiling is inside the measurement, and this "
-            "run cannot write the frame off in either direction. The line is unresolved on this machine at "
-            "this repeat count; say that, not `meets`, not `breaches`"
+            f"{len(before['runs_ms'])} repeats under -- so the ceiling is inside this state's own "
+            "measurement, and the untuned state alone cannot settle the line at this repeat count"
         )
     if kind == "noise":
         # each state's own count over its own repeats: quoting "1 of 5" from a nine-repeat state would be
@@ -1067,12 +1077,13 @@ def describe(
         unresolved = (
             f"; and since the untuned measurement spans the line (best {before['best_ms']:.1f}, worst "
             f"{before['worst_ms']:.1f}, {before['below_ceiling']} of {len(before['runs_ms'])} of its own "
-            "repeats under), this run says neither `meets` nor `breaches`"
+            "repeats under), the untuned state alone says neither `meets` nor `breaches`"
         )
     return (
         f"query finding: {state} moves the fastest repeat from {before['best_ms']:.1f} ms to "
-        f"{after['best_ms']:.1f} ms and the ceiling still fails{spread}{priced}, so `report.md` has to "
-        f"carry this as a measured shortfall and the plan below is the starting point{unresolved}"
+        f"{after['best_ms']:.1f} ms and the ceiling still fails in that state{spread}{priced}, so "
+        f"`report.md` has to carry this as a measured shortfall and the plan below is the starting "
+        f"point{unresolved}"
     )
 
 
