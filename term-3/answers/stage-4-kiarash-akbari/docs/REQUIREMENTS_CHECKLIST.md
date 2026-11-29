@@ -223,6 +223,10 @@
   `docs/PHASE0_REPORT.md` §۱ ردیف ۷.
 - **۱۱.۵** · انجام‌شده — View در برابر snapshot با عدد. شاهد: `decisions.md` §۶ و §۳۸،
   `docs/evidence/frame-join-once-sandbox.txt`.
+- **۱۱.۶** · انجام‌شده — اختلافِ شمارِ `geolocation` بین فایل و دیتابیس (۱٬۰۰۰٬۱۶۳ → ۷۳۸٬۳۳۲) توضیح دارد: loaderِ مرحلهٔ ۱
+  (`data_factory.database.load_olist` → `load_csv(..., deduplicate=True)` فقط برای `geolocation`) ردیف‌هایی را که هر پنج ستونِ CSV‌شان
+  تکراری است کنار می‌گذارد؛ ۲۶۱٬۸۳۱ تکراریِ دقیق (`docs/evidence/phase1-full-load.txt`)، با بازشماریِ CSV در سندباکس (۲۰۲۶-۱۱-۲۹)
+  هم همین. توضیح کنار هر سه لاگِ زنجیره در `docs/evidence/README.md`.
 
 ## ۱۲. منبع بیرونی (`04 §منابع` بند ۲)
 
