@@ -199,8 +199,12 @@
   `tests/synthetic_olist.py`؛ به دیتابیسِ دورریختنی با `CAPSTONE_SMOKE_DATABASE_URI` و `CAPSTONE_SMOKE_ALLOW_DESTROY=1` نیاز دارد.
 - **۱۰.۳** · انجام‌شده — تست ضدنشتی که واقعاً قرمز می‌شود. شاهد: `docs/evidence/leak-red-run.txt`،
   `docs/evidence/sql-guards-red-run.txt`.
-- **۱۰.۴** · نامشخص — نشت الفبای بیگانه. فقط نیمهٔ Python پوشش دارد (`test_no_persian_in_the_python_sources`)؛
-  تستی روی `*.md`/`*.ipynb` برای الفبای سوم نیست.
+- **۱۰.۴** · انجام‌شده — نشت الفبای بیگانه، طبقِ قاعدهٔ `00 §۲` (Markdown فارسی؛ نام متغیر/تابع، docstring و commit انگلیسی).
+  شاهد: `tests/test_stage4_layout.py` — `test_no_persian_in_the_python_sources` (`.py`) و کلاس `ForeignAlphabetTest`: در هر `.md`/`.py`/`.ipynb`
+  (منبع و خروجیِ ذخیره‌شدهٔ نوتبوک) فقط لاتین، فارسی و یونانیِ آماری، و نه شکل‌های عربیِ هم‌نما (U+064A، U+0643، U+0649 و ارقام عربیِ U+0660–U+0669)؛ نام‌های
+  سلول‌های کد در `.ipynb` فقط ASCII؛ هر سلول Markdown فارسی. رشتهٔ فارسی داخل کد (مثلاً متنی که `display(Markdown(...))` نشان
+  می‌دهد) نام نیست و قاعده منعش نکرده. اجرای قرمز دو نشت یافت (یای عربیِ U+064A در «عمدی»ِ `docs/exploration_notebook_cells.md` و `01_exploration.ipynb`،
+  و در «بازترین»ِ `decisions.md`) که اصلاح شدند.
 - **۱۰.۵** · انجام‌شده — تست‌های مراحل ۱ تا ۳ سبز. شاهد: `docs/evidence/stage1-suite-his-run.txt` و اجرای این دور
   (گزارش تحویل).
 - **۱۰.۶** · انجام‌شده — ≥ ۲۵ commit پراکنده. شاهد: `git log -- term-3/answers/stage-4-kiarash-akbari`

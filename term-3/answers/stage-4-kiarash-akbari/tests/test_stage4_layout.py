@@ -13,6 +13,7 @@ today.
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -166,6 +167,108 @@ class CodeLanguageTest(unittest.TestCase):
             first = match.group(1).strip().splitlines()[0]
             with self.subTest(module=path.name):
                 self.assertRegex(first, r"[A-Za-z]")
+
+
+#: The delivery guide (00 section 2): Markdown is Persian; variable and function names,
+#: docstrings and commit messages are English. So Persian is a legal alphabet in .md files and
+#: in notebook Markdown cells, never in a code identifier, and nothing else should appear at all.
+#: Greek stays legal because the prose writes statistics with it (a sigma in decisions.md).
+ALLOWED_SCRIPTS = ("LATIN", "ARABIC", "GREEK")
+#: Arabic-keyboard forms that look like Persian letters and are a different code point: a
+#: Persian text with these in it is the same kind of leak as a stray CJK token.
+ARABIC_ONLY = re.compile("[\u064a\u0643\u0649\u0660-\u0669]")
+SHIPPED_TEXT = (".md", ".py", ".ipynb")
+
+
+def shipped_text_files() -> list:
+    skip = {"data", ".venv", "__pycache__", ".ipynb_checkpoints"}
+    return sorted(
+        path
+        for path in STAGE.rglob("*")
+        if path.is_file()
+        and path.suffix in SHIPPED_TEXT
+        and not skip.intersection(path.relative_to(STAGE).parts)
+    )
+
+
+def foreign_letters(text: str) -> list[str]:
+    """Letters or marks outside Latin/Persian/Greek, plus Arabic-only look-alikes, sorted."""
+    import unicodedata
+
+    found = set(ARABIC_ONLY.findall(text))
+    for char in set(text):
+        if ord(char) < 128 or unicodedata.category(char)[0] not in "LM":
+            continue
+        if not unicodedata.name(char, "").startswith(ALLOWED_SCRIPTS):
+            found.add(char)
+    return sorted(found)
+
+
+def notebook_strings(value) -> list[str]:
+    """Every string inside a parsed notebook: sources and saved outputs alike."""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [text for item in value.values() for text in notebook_strings(item)]
+    if isinstance(value, list):
+        return [text for item in value for text in notebook_strings(item)]
+    return []
+
+
+def code_identifiers(source: str) -> list[str]:
+    """The NAME tokens of one code cell; IPython magic and shell lines are left out."""
+    import io
+    import tokenize
+
+    lines = [line for line in source.splitlines() if not line.lstrip().startswith(("%", "!"))]
+    tokens = tokenize.generate_tokens(io.StringIO("\n".join(lines) + "\n").readline)
+    return [token.string for token in tokens if token.type == tokenize.NAME]
+
+
+class ForeignAlphabetTest(unittest.TestCase):
+    """Checklist 10.4: the language rule of 00 section 2, applied to .md and .ipynb as well as .py."""
+
+    def test_no_third_alphabet_in_any_shipped_text(self) -> None:
+        offenders = []
+        for path in shipped_text_files():
+            raw = path.read_text(encoding="utf-8")
+            text = "\n".join(notebook_strings(json.loads(raw))) if path.suffix == ".ipynb" else raw
+            found = foreign_letters(text)
+            if found:
+                offenders.append(f"{path.relative_to(STAGE).as_posix()}: {''.join(found)}")
+        self.assertEqual(offenders, [])
+
+    def test_notebook_code_cells_use_english_identifiers(self) -> None:
+        offenders = []
+        for path in sorted(STAGE.glob("*.ipynb")):
+            cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+            for index, cell in enumerate(cells):
+                if cell["cell_type"] != "code":
+                    continue
+                for name in code_identifiers("".join(cell["source"])):
+                    if not name.isascii():
+                        offenders.append(f"{path.name} cell {index}: {name}")
+        self.assertEqual(offenders, [])
+
+    def test_notebook_markdown_cells_are_persian(self) -> None:
+        offenders = []
+        for path in sorted(STAGE.glob("*.ipynb")):
+            cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+            for index, cell in enumerate(cells):
+                if cell["cell_type"] == "markdown" and not PERSIAN.search("".join(cell["source"])):
+                    offenders.append(f"{path.name} cell {index}")
+        self.assertEqual(offenders, [])
+
+    def test_the_checks_bite(self) -> None:
+        # escapes, not literals: this file is itself scanned by both language tests
+        persian_word, latin_and_sigma = "\u0633\u0644\u0627\u0645", "world \u03c3"
+        self.assertEqual(foreign_letters(f"{persian_word} {latin_and_sigma}"), [])
+        self.assertEqual(foreign_letters("\u0639\u0645\u062f\u064a"), ["\u064a"])
+        self.assertEqual(foreign_letters("a \u6f22 b"), ["\u6f22"])
+        self.assertEqual(foreign_letters("\u041f\u0440\u0438"), sorted("\u041f\u0440\u0438"))
+        persian_name = "\u0645\u062a\u063a\u06cc\u0631"
+        self.assertEqual(code_identifiers(f"%time x = 1\n{persian_name} = 2\n"), [persian_name])
+        self.assertEqual(code_identifiers(f"x = '{persian_name}'  # {persian_word}\n"), ["x"])
 
 
 def tracked_data_files() -> list[str]:
