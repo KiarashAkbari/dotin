@@ -8,7 +8,7 @@
 **وضعیت این نسخه:** بازنویسیِ کامل روی شاخهٔ `fix/stage-4-finish` (۲۰۲۶-۱۱-۲۷). نسخهٔ قبلی این فایل
 وضعیتِ فاز ۰ تا ۴ را نگه داشته بود («`src/` وجود ندارد» و مانند آن) و دیگر با درخت نمی‌خواند. شاهدهای
 اجرایی از سندباکس‌اند: PostgreSQL 16.4، ۲ vCPU، Olistِ کاملِ عمومی، IBGEِ زنده؛ به‌جز شاهدهای
-`*.rash-ThinkPad-L14-Gen-1-2026-11-28.*` که اجرای خودِ دانشجو روی ThinkPadش در ۲۰۲۶-۱۱-۲۸ است (بندهای ۱.۱، ۱.۳، ۱.۴، ۵.۳، ۸.۵). اگر `git log -1` چیزی
+`*.rash-ThinkPad-L14-Gen-1-2026-11-28.*` که اجرای خودِ دانشجو روی ThinkPadش در ۲۰۲۶-۱۱-۲۸ است (بندهای ۱.۱، ۱.۳، ۸.۵)، و شاهدهای `*.thinkpad-2026-11-29-*` و `*.rash-ThinkPad-L14-Gen-1-2026-11-29-integrated.*` که اجرای او روی شاخهٔ ترکیبی در ۲۰۲۶-۱۱-۲۹ است (بندهای ۱.۴، ۵.۳). اگر `git log -1` چیزی
 جدیدتر از این دور می‌گوید، بندهای «انجام‌شده» باید دوباره با فایل‌شان سنجیده شوند.
 
 سه وضعیت مجاز:
@@ -38,11 +38,13 @@
   شاهد: `docs/evidence/chain-run-manifest.rash-ThinkPad-L14-Gen-1-2026-11-28.json` — ۲۳۶٫۲ ثانیه (`seconds_used` 236.226)، `over_budget: false`، زمانِ جدای هر گام؛
   سندباکس: `docs/evidence/chain-run-manifest.json` — ۱۲۷٫۴ ثانیه؛
   سقف از `config/capstone.default.toml` (`budget.chain_minutes`).
-- **۱.۴** · حل‌نشده روی ماشینِ دانشجو با این تعداد تکرار (بهترینِ تکرارها زیرِ سقف، حاشیهٔ کم) — `04 §معماری` بند ۲: کوئری ویژگی < ۵۰۰ ms با پلن.
-  ماشین دانشجو: گامِ `features` بهترین ۴۲۵٫۶ ms از ۵ تکرار (`docs/evidence/chain-run-log.rash-ThinkPad-L14-Gen-1-2026-11-28.txt`)؛ تحلیلگرِ ۱۵ تکراری
-  بعد از `ANALYZE` بهترین ۴۱۲٫۲، بدترین ۵۳۰٫۱ ms، ۱۳ از ۱۵ زیر سقف، پلن کامل و حکمِ «unresolved» در `docs/evidence/ceiling-feature-analysis.rash-ThinkPad-L14-Gen-1-2026-11-28.txt`.
+- **۱.۴** · انجام‌شده (ماشین دانشجو، برقِ شهری؛ حاشیهٔ کم) — `04 §معماری` بند ۲: کوئری ویژگی < ۵۰۰ ms با پلن.
+  سقف روی این ماشین با این تعداد تکرار، با برقِ شهری، برقرار است؛ حاشیه کم است (بدترین تکرار ۴۹۸٫۱ ms، ۱٫۹ ms زیرِ سقف)؛ روی باتری نخستین تکرارهای سرد از ۵۰۰ ms گذشتند.
+  ماشین دانشجو، شاخهٔ ترکیبی، ۲۰۲۶-۱۱-۲۹: تحلیلگرِ ۳۰ تکراری روی برق، بعد از `ANALYZE` بهترین ۴۱۹٫۸، بدترین ۴۹۸٫۱ ms، ۳۰ از ۳۰ زیر سقف،
+  پلن کامل و حکمِ «the ceiling is met on this machine at this repeat count» در `docs/evidence/ceiling-feature-analysis.thinkpad-2026-11-29-ac.txt`؛
+  زنجیرهٔ همان روز، گامِ `features` بهترین ۴۴۵٫۴ ms از ۵ تکرار (`docs/evidence/chain-run-log.rash-ThinkPad-L14-Gen-1-2026-11-29-integrated.txt`).
   سندباکس (ثانوی): `docs/evidence/ceiling-feature-analysis.sandbox-2026-11-27.txt`، بهترین ۳۵۷٫۲ ms، ۱۵ از ۱۵ زیر سقف.
-  جزئیات: بند ۵.۳ و `report.md` §۸.
+  جزئیات: بند ۵.۳، `report.md` §۸ و `decisions.md` §۴۳.
 - **۱.۵** · انجام‌شده — `00 §۶`: ابزار بیرون از دامنه فقط با توضیح. شاهد: `requirements.txt` (همه `==`)؛
   ابزارها pandas/scikit-learn/psycopg/matplotlib/scipy و package مرحلهٔ ۱؛ بخش AI usage در `report.md`.
 - **۱.۶** · انجام‌شده — `00 §۳`: هیچ عددی ساخته نشود. شاهد: `report.md`، `manager_summary.md` و
@@ -125,11 +127,16 @@
 - **۵.۲** · انجام‌شده — تجمیع‌های تاریخی فقط گذشته را می‌بینند، در خودِ SQL. شاهد: `RANGE … PRECEDING` در
   `sql/003_feature_views.sql`، توابع as-of در `sql/004_as_of_functions.sql` (از جمله تاریخچهٔ فروشنده)،
   `tests/test_capstone_features.py`.
-- **۵.۳** · حل‌نشده روی ماشینِ دانشجو با این تعداد تکرار (بهترینِ تکرارها زیرِ سقف، حاشیهٔ کم) — زمان‌گیریِ تکرارپذیر + `EXPLAIN (ANALYZE)`، < ۵۰۰ ms.
-  ابزار: `scripts/analyze_ceiling_feature.py --tag` (۱۵ تکرار، قبل/بعد از `ANALYZE`، پلن). شاهدِ ماشین دانشجو:
-  `docs/evidence/ceiling-feature-analysis.rash-ThinkPad-L14-Gen-1-2026-11-28.txt` (`.json` کنارش) — پیش از `ANALYZE` بهترین ۳۹۹٫۷، میانگین ۵۷۰٫۸، بدترین ۶۲۸٫۱ ms و ۳ از ۱۵ زیر سقف؛
-  بعد از آن بهترین ۴۱۲٫۲، میانگین ۴۵۷٫۲، بدترین ۵۳۰٫۱ ms و ۱۳ از ۱۵ زیر سقف؛ پلن جابه‌جا نشد؛ حکمِ ابزار
-  «red: unresolved at this repeat count». آمارِ داوری‌شدهٔ زنجیره (بهترینِ ۵ تکرار) ۴۲۵٫۶ ms است (`docs/evidence/chain-run-log.rash-ThinkPad-L14-Gen-1-2026-11-28.txt`).
+- **۵.۳** · انجام‌شده (ماشین دانشجو، برقِ شهری؛ حاشیهٔ کم) — زمان‌گیریِ تکرارپذیر + `EXPLAIN (ANALYZE)`، < ۵۰۰ ms.
+  سقف روی این ماشین با این تعداد تکرار، با برقِ شهری، برقرار است؛ حاشیه کم است (بدترین تکرار ۴۹۸٫۱ ms، ۱٫۹ ms زیرِ سقف)؛ روی باتری نخستین تکرارهای سرد از ۵۰۰ ms گذشتند.
+  ابزار: `scripts/analyze_ceiling_feature.py --tag … --repeats 30` (قبل/بعد از `ANALYZE`، پلن). شاهدهای ماشین دانشجو، شاخهٔ ترکیبی، ۲۰۲۶-۱۱-۲۹:
+  `docs/evidence/ceiling-feature-analysis.thinkpad-2026-11-29-ac.txt` (`.json` کنارش؛ برقِ شهری، پروفایلِ performance) — پیش از `ANALYZE` بهترین ۳۹۴٫۱، میانگین ۴۲۸٫۶، بدترین ۴۸۶٫۹ ms؛
+  بعد از آن بهترین ۴۱۹٫۸، میانگین ۴۲۹٫۶، بدترین ۴۹۸٫۱ ms؛ هر دو ۳۰ از ۳۰ زیر سقف؛ پلن جابه‌جا نشد و برآورد ۹۹٬۲۸۲ در برابرِ ۹۹٬۲۸۱ (۰٫۰۰٪) بود، پس `ANALYZE` سهمی ندارد؛
+  حکمِ ابزار «the ceiling is met on this machine at this repeat count». خواندن با انتقالِ سطرها (یک نمونه) ۸۷۸٫۰ / ۸۹۲٫۲ ms است؛ آمارِ داوری‌شده سطرها را روی سرور دور می‌ریزد.
+  `docs/evidence/ceiling-feature-analysis.thinkpad-2026-11-29-int.txt` (باتری، همان روز) — پیش از `ANALYZE` بهترین ۴۱۶٫۴، میانگین ۵۱۶٫۵، بدترین ۷۲۷٫۲ ms و ۱۷ از ۳۰ زیر سقف
+  (۱۳ تکرارِ اول ۵۸۲ تا ۷۲۷ ms، بعد حدود ۴۱۶ تا ۴۳۷)؛ بعد از آن بهترین ۳۹۷٫۳، میانگین ۴۳۲٫۴، بدترین ۴۸۷٫۵ ms و ۳۰ از ۳۰ زیر سقف. علتِ کندیِ تکرارهای اول سنجیده نشده.
+  آمارِ داوری‌شدهٔ زنجیرهٔ همان روز (بهترینِ ۵ تکرار) ۴۴۵٫۴ ms است (`docs/evidence/chain-run-log.rash-ThinkPad-L14-Gen-1-2026-11-29-integrated.txt`).
+  اجرای ۱۵ تکراریِ ۲۰۲۶-۱۱-۲۸ (`*.rash-ThinkPad-L14-Gen-1-2026-11-28.*`) تاریخچه است؛ چرا حکم عوض شد: `decisions.md` §۴۳.
   شاهدِ سندباکس: `docs/evidence/ceiling-feature-analysis.sandbox-2026-11-27.txt` (۳۵۷٫۲ ms). آستانه‌های این ابزار:
   `decisions.md` §۳۹، `docs/evidence/ceiling-threshold-derivation.txt`.
 - **۵.۴** · انجام‌شده — یک جملهٔ فرضیه برای هر ویژگی. شاهد: `docs/feature_hypotheses.csv`، فهرست فارسی در `decisions.md` §۴۱، نمونه‌ها در `report.md` §۵.
@@ -255,6 +262,7 @@
 1. چرخاندن رمز دیتابیسی که پیش‌تر در یک خروجی تست دیده شد، پیش از هر اجرا.
 2. ~~اجرای `scripts/run_chain.py` روی دیتابیسِ تازه و ذخیرهٔ manifest.~~ انجام شد (۲۰۲۶-۱۱-۲۸): `docs/evidence/chain-run-manifest.rash-ThinkPad-L14-Gen-1-2026-11-28.json`.
 3. ~~`scripts/analyze_ceiling_feature.py --tag <نام>` روی دیتابیسِ بی‌کار.~~ انجام شد: `docs/evidence/ceiling-feature-analysis.rash-ThinkPad-L14-Gen-1-2026-11-28.txt`؛
-   نتیجه در بند ۵.۳. برای حاشیهٔ پایدار، کوئری باید سبک‌تر شود یا با تکرارِ بیشتر دوباره سنجیده شود.
+   بعد با ۳۰ تکرار روی شاخهٔ ترکیبی دوباره سنجیده شد (۲۰۲۶-۱۱-۲۹، `docs/evidence/ceiling-feature-analysis.thinkpad-2026-11-29-ac.txt` و `…-int.txt`)؛
+   نتیجه در بند ۵.۳. حاشیه کم است؛ برای حاشیهٔ پایدار کوئری باید سبک‌تر شود.
 4. ساختن دوبارهٔ هر دو نوتبوک و اجرای تست‌ها: نوتبوک‌ها و تست‌ها با دیتابیس انجام شد (`Ran 595 tests`، `OK (skipped=16)`،
    `docs/evidence/chain-run-log.rash-ThinkPad-L14-Gen-1-2026-11-28.txt`؛ نوتبوک‌ها در commitِ `0943702`). بی‌دیتابیس و smoke/سرتاسری روی دیتابیسِ دورریختنی در آن جلسه ثبت نشده.
